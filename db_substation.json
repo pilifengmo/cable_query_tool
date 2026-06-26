@@ -1,0 +1,3018 @@
+{
+  "dbName": "变配电工程电线电缆数据库",
+  "description": "适用于500kV及以下变配电工程的电线电缆阻抗和截面查询",
+  "voltageLevels": [
+    {
+      "voltage": "500kV",
+      "um": "550kV",
+      "category": "超高压",
+      "cables": [
+        {
+          "model": "LGJ",
+          "name": "钢芯铝绞线",
+          "type": "overhead_line",
+          "standard": "GB/T 1179-2017",
+          "conductor": "Al/Steel",
+          "structure": "圆线同心绞",
+          "note": "GB/T 1179-2017, 电晕临界截面要求: 500kV需校验",
+          "sections": [
+            {
+              "section": "400/35",
+              "alStruct": "48/3.22",
+              "steelStruct": "7/2.50",
+              "diameter": 26.82,
+              "weight": 1349,
+              "dcRes20": 0.07389,
+              "ampacity70": 810
+            },
+            {
+              "section": "400/50",
+              "alStruct": "54/3.07",
+              "steelStruct": "7/3.07",
+              "diameter": 27.63,
+              "weight": 1511,
+              "dcRes20": 0.07232,
+              "ampacity70": 815
+            },
+            {
+              "section": "400/65",
+              "alStruct": "26/4.42",
+              "steelStruct": "7/3.44",
+              "diameter": 28.0,
+              "weight": 1611,
+              "dcRes20": 0.07236,
+              "ampacity70": 820
+            },
+            {
+              "section": "500/45",
+              "alStruct": "48/3.60",
+              "steelStruct": "7/2.80",
+              "diameter": 30.0,
+              "weight": 1688,
+              "dcRes20": 0.05912,
+              "ampacity70": 920
+            },
+            {
+              "section": "500/65",
+              "alStruct": "54/3.44",
+              "steelStruct": "7/3.44",
+              "diameter": 30.96,
+              "weight": 1897,
+              "dcRes20": 0.0576,
+              "ampacity70": 930
+            },
+            {
+              "section": "630/45",
+              "alStruct": "45/4.20",
+              "steelStruct": "7/2.80",
+              "diameter": 33.6,
+              "weight": 2060,
+              "dcRes20": 0.04633,
+              "ampacity70": 1000
+            },
+            {
+              "section": "630/55",
+              "alStruct": "48/4.12",
+              "steelStruct": "7/3.20",
+              "diameter": 34.32,
+              "weight": 2209,
+              "dcRes20": 0.04514,
+              "ampacity70": 1060
+            },
+            {
+              "section": "630/80",
+              "alStruct": "54/3.87",
+              "steelStruct": "19/2.32",
+              "diameter": 34.82,
+              "weight": 2388,
+              "dcRes20": 0.04551,
+              "ampacity70": 1080
+            },
+            {
+              "section": "800/55",
+              "alStruct": "45/4.80",
+              "steelStruct": "7/3.20",
+              "diameter": 38.4,
+              "weight": 2690,
+              "dcRes20": 0.03547,
+              "ampacity70": 1220
+            },
+            {
+              "section": "800/70",
+              "alStruct": "48/4.63",
+              "steelStruct": "7/3.60",
+              "diameter": 38.58,
+              "weight": 2791,
+              "dcRes20": 0.03574,
+              "ampacity70": 1230
+            },
+            {
+              "section": "800/100",
+              "alStruct": "54/4.33",
+              "steelStruct": "19/2.60",
+              "diameter": 38.98,
+              "weight": 2991,
+              "dcRes20": 0.03635,
+              "ampacity70": 1240
+            }
+          ]
+        },
+        {
+          "model": "YJLW02",
+          "name": "皱纹铝套交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 22078-2008",
+          "voltage": "290/500kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "metalSheath": "皱纹铝套",
+          "coreOptions": [
+            "1芯"
+          ],
+          "note": "采用分割导体结构减少集肤效应",
+          "sections": [
+            {
+              "section": 800,
+              "dcRes20": 0.0221,
+              "acRes90": 0.0282,
+              "ampacity": 837,
+              "capacitance": 0.223,
+              "scCurrent3s": 66
+            },
+            {
+              "section": 1000,
+              "dcRes20": 0.0176,
+              "acRes90": 0.0224,
+              "ampacity": 914,
+              "capacitance": 0.246,
+              "scCurrent3s": 83
+            },
+            {
+              "section": 1200,
+              "dcRes20": 0.0151,
+              "acRes90": 0.0193,
+              "ampacity": 962,
+              "capacitance": 0.266,
+              "scCurrent3s": 99
+            },
+            {
+              "section": 1600,
+              "dcRes20": 0.0113,
+              "acRes90": 0.0156,
+              "ampacity": 1192,
+              "capacitance": 0.2,
+              "scCurrent3s": 132
+            },
+            {
+              "section": 2500,
+              "dcRes20": 0.0073,
+              "acRes90": 0.011,
+              "ampacity": 1367,
+              "capacitance": 0.233,
+              "scCurrent3s": 206
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "330kV",
+      "um": "363kV",
+      "category": "超高压",
+      "cables": [
+        {
+          "model": "LGJ",
+          "name": "钢芯铝绞线",
+          "type": "overhead_line",
+          "standard": "GB/T 1179-2017",
+          "conductor": "Al/Steel",
+          "structure": "圆线同心绞",
+          "note": "GB/T 1179-2017, 电晕临界截面要求: 330kV需校验",
+          "sections": [
+            {
+              "section": "400/35",
+              "alStruct": "48/3.22",
+              "steelStruct": "7/2.50",
+              "diameter": 26.82,
+              "weight": 1349,
+              "dcRes20": 0.07389,
+              "ampacity70": 810
+            },
+            {
+              "section": "400/50",
+              "alStruct": "54/3.07",
+              "steelStruct": "7/3.07",
+              "diameter": 27.63,
+              "weight": 1511,
+              "dcRes20": 0.07232,
+              "ampacity70": 815
+            },
+            {
+              "section": "500/45",
+              "alStruct": "48/3.60",
+              "steelStruct": "7/2.80",
+              "diameter": 30.0,
+              "weight": 1688,
+              "dcRes20": 0.05912,
+              "ampacity70": 920
+            },
+            {
+              "section": "500/65",
+              "alStruct": "54/3.44",
+              "steelStruct": "7/3.44",
+              "diameter": 30.96,
+              "weight": 1897,
+              "dcRes20": 0.0576,
+              "ampacity70": 930
+            },
+            {
+              "section": "630/55",
+              "alStruct": "48/4.12",
+              "steelStruct": "7/3.20",
+              "diameter": 34.32,
+              "weight": 2209,
+              "dcRes20": 0.04514,
+              "ampacity70": 1060
+            },
+            {
+              "section": "800/55",
+              "alStruct": "45/4.80",
+              "steelStruct": "7/3.20",
+              "diameter": 38.4,
+              "weight": 2690,
+              "dcRes20": 0.03547,
+              "ampacity70": 1220
+            }
+          ]
+        },
+        {
+          "model": "YJLW02",
+          "name": "皱纹铝套交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 22078-2008",
+          "voltage": "190/330kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "metalSheath": "皱纹铝套",
+          "coreOptions": [
+            "1芯"
+          ],
+          "note": "330kV交联电缆，采用分割导体结构",
+          "sections": [
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.062,
+              "ampacity": 700,
+              "capacitance": 0.13,
+              "scCurrent3s": 33
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "acRes90": 0.049,
+              "ampacity": 770,
+              "capacitance": 0.138,
+              "scCurrent3s": 41
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0283,
+              "acRes90": 0.039,
+              "ampacity": 850,
+              "capacitance": 0.148,
+              "scCurrent3s": 52
+            },
+            {
+              "section": 800,
+              "dcRes20": 0.0221,
+              "acRes90": 0.031,
+              "ampacity": 930,
+              "capacitance": 0.16,
+              "scCurrent3s": 66
+            },
+            {
+              "section": 1000,
+              "dcRes20": 0.0176,
+              "acRes90": 0.024,
+              "ampacity": 1020,
+              "capacitance": 0.178,
+              "scCurrent3s": 83
+            },
+            {
+              "section": 1200,
+              "dcRes20": 0.0151,
+              "acRes90": 0.021,
+              "ampacity": 1090,
+              "capacitance": 0.19,
+              "scCurrent3s": 99
+            },
+            {
+              "section": 1600,
+              "dcRes20": 0.0113,
+              "acRes90": 0.016,
+              "ampacity": 1200,
+              "capacitance": 0.208,
+              "scCurrent3s": 132
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "220kV",
+      "um": "252kV",
+      "category": "高压",
+      "cables": [
+        {
+          "model": "LGJ",
+          "name": "钢芯铝绞线",
+          "type": "overhead_line",
+          "standard": "GB/T 1179-2017",
+          "conductor": "Al/Steel",
+          "structure": "圆线同心绞",
+          "note": "GB/T 1179-2017, 电晕临界截面要求: 220kV需校验",
+          "sections": [
+            {
+              "section": "300/40",
+              "alStruct": "24/3.99",
+              "steelStruct": "7/2.66",
+              "diameter": 23.94,
+              "weight": 1133,
+              "dcRes20": 0.09614,
+              "ampacity70": 705
+            },
+            {
+              "section": "300/50",
+              "alStruct": "26/3.83",
+              "steelStruct": "7/2.98",
+              "diameter": 24.26,
+              "weight": 1210,
+              "dcRes20": 0.09636,
+              "ampacity70": 725
+            },
+            {
+              "section": "400/35",
+              "alStruct": "48/3.22",
+              "steelStruct": "7/2.50",
+              "diameter": 26.82,
+              "weight": 1349,
+              "dcRes20": 0.07389,
+              "ampacity70": 810
+            },
+            {
+              "section": "400/50",
+              "alStruct": "54/3.07",
+              "steelStruct": "7/3.07",
+              "diameter": 27.63,
+              "weight": 1511,
+              "dcRes20": 0.07232,
+              "ampacity70": 815
+            },
+            {
+              "section": "500/45",
+              "alStruct": "48/3.60",
+              "steelStruct": "7/2.80",
+              "diameter": 30.0,
+              "weight": 1688,
+              "dcRes20": 0.05912,
+              "ampacity70": 920
+            },
+            {
+              "section": "630/55",
+              "alStruct": "48/4.12",
+              "steelStruct": "7/3.20",
+              "diameter": 34.32,
+              "weight": 2209,
+              "dcRes20": 0.04514,
+              "ampacity70": 1060
+            },
+            {
+              "section": "800/55",
+              "alStruct": "45/4.80",
+              "steelStruct": "7/3.20",
+              "diameter": 38.4,
+              "weight": 2690,
+              "dcRes20": 0.03547,
+              "ampacity70": 1220
+            }
+          ]
+        },
+        {
+          "model": "YJLW02",
+          "name": "皱纹铝套交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 22078-2008",
+          "voltage": "127/220kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "metalSheath": "皱纹铝套",
+          "coreOptions": [
+            "1芯"
+          ],
+          "note": "220kV单芯交联聚乙烯绝缘电力电缆",
+          "sections": [
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.0613,
+              "ampacity": 689,
+              "capacitance": 0.12,
+              "scCurrent3s": 33
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "acRes90": 0.0485,
+              "ampacity": 763,
+              "capacitance": 0.127,
+              "scCurrent3s": 41
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0283,
+              "acRes90": 0.0384,
+              "ampacity": 839,
+              "capacitance": 0.139,
+              "scCurrent3s": 52
+            },
+            {
+              "section": 800,
+              "dcRes20": 0.0221,
+              "acRes90": 0.0311,
+              "ampacity": 918,
+              "capacitance": 0.153,
+              "scCurrent3s": 66
+            },
+            {
+              "section": 1000,
+              "dcRes20": 0.0176,
+              "acRes90": 0.0232,
+              "ampacity": 1014,
+              "capacitance": 0.173,
+              "scCurrent3s": 83
+            },
+            {
+              "section": 1200,
+              "dcRes20": 0.0151,
+              "acRes90": 0.0201,
+              "ampacity": 1082,
+              "capacitance": 0.182,
+              "scCurrent3s": 99
+            },
+            {
+              "section": 1600,
+              "dcRes20": 0.0113,
+              "acRes90": 0.0156,
+              "ampacity": 1192,
+              "capacitance": 0.2,
+              "scCurrent3s": 132
+            },
+            {
+              "section": 2000,
+              "dcRes20": 0.009,
+              "acRes90": 0.0128,
+              "ampacity": 1282,
+              "capacitance": 0.217,
+              "scCurrent3s": 165
+            },
+            {
+              "section": 2500,
+              "dcRes20": 0.0073,
+              "acRes90": 0.011,
+              "ampacity": 1367,
+              "capacitance": 0.233,
+              "scCurrent3s": 206
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "110kV",
+      "um": "126kV",
+      "category": "高压",
+      "note": "国内对应126kV国外标准",
+      "cables": [
+        {
+          "model": "YJLW02",
+          "name": "皱纹铝套交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 11017-2014",
+          "voltage": "64/110kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "metalSheath": "皱纹铝套",
+          "coreOptions": [
+            "1芯"
+          ],
+          "note": "110kV单芯交联聚乙烯绝缘电力电缆",
+          "sections": [
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.0961,
+              "ampacity": 543,
+              "capacitance": 0.135,
+              "scCurrent3s": 20
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.0766,
+              "ampacity": 597,
+              "capacitance": 0.146,
+              "scCurrent3s": 25
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.0599,
+              "ampacity": 657,
+              "capacitance": 0.165,
+              "scCurrent3s": 33
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "acRes90": 0.0467,
+              "ampacity": 718,
+              "capacitance": 0.182,
+              "scCurrent3s": 41
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0283,
+              "acRes90": 0.0361,
+              "ampacity": 779,
+              "capacitance": 0.201,
+              "scCurrent3s": 52
+            },
+            {
+              "section": 800,
+              "dcRes20": 0.0221,
+              "acRes90": 0.0282,
+              "ampacity": 837,
+              "capacitance": 0.223,
+              "scCurrent3s": 66
+            },
+            {
+              "section": 1000,
+              "dcRes20": 0.0176,
+              "acRes90": 0.0224,
+              "ampacity": 914,
+              "capacitance": 0.246,
+              "scCurrent3s": 83
+            },
+            {
+              "section": 1200,
+              "dcRes20": 0.0151,
+              "acRes90": 0.0193,
+              "ampacity": 962,
+              "capacitance": 0.266,
+              "scCurrent3s": 99
+            }
+          ]
+        },
+        {
+          "model": "LGJ",
+          "name": "钢芯铝绞线",
+          "type": "overhead_line",
+          "standard": "GB/T 1179-2017",
+          "conductor": "Al/Steel",
+          "structure": "圆线同心绞",
+          "note": "GB/T 1179-2017, 电晕临界截面要求: 110kV需校验",
+          "sections": [
+            {
+              "section": "70/10",
+              "alStruct": "6/3.80",
+              "steelStruct": "1/3.80",
+              "diameter": 11.4,
+              "weight": 275.2,
+              "dcRes20": 0.4217,
+              "ampacity70": 284
+            },
+            {
+              "section": "95/15",
+              "alStruct": "26/2.15",
+              "steelStruct": "7/1.67",
+              "diameter": 13.61,
+              "weight": 380.8,
+              "dcRes20": 0.3058,
+              "ampacity70": 338
+            },
+            {
+              "section": "120/20",
+              "alStruct": "26/2.38",
+              "steelStruct": "7/1.85",
+              "diameter": 15.07,
+              "weight": 466.8,
+              "dcRes20": 0.2496,
+              "ampacity70": 380
+            },
+            {
+              "section": "150/25",
+              "alStruct": "26/2.70",
+              "steelStruct": "7/2.10",
+              "diameter": 17.1,
+              "weight": 601.0,
+              "dcRes20": 0.1939,
+              "ampacity70": 445
+            },
+            {
+              "section": "185/30",
+              "alStruct": "26/2.98",
+              "steelStruct": "7/2.32",
+              "diameter": 18.88,
+              "weight": 732.6,
+              "dcRes20": 0.1592,
+              "ampacity70": 505
+            },
+            {
+              "section": "240/30",
+              "alStruct": "24/3.60",
+              "steelStruct": "7/2.40",
+              "diameter": 21.6,
+              "weight": 922.2,
+              "dcRes20": 0.1181,
+              "ampacity70": 580
+            },
+            {
+              "section": "300/40",
+              "alStruct": "24/3.99",
+              "steelStruct": "7/2.66",
+              "diameter": 23.94,
+              "weight": 1133,
+              "dcRes20": 0.09614,
+              "ampacity70": 705
+            },
+            {
+              "section": "400/35",
+              "alStruct": "48/3.22",
+              "steelStruct": "7/2.50",
+              "diameter": 26.82,
+              "weight": 1349,
+              "dcRes20": 0.07389,
+              "ampacity70": 810
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "66kV",
+      "um": "72.5kV",
+      "category": "高压",
+      "cables": [
+        {
+          "model": "YJLW02",
+          "name": "皱纹铝套交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 11017-2014",
+          "voltage": "38/66kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "metalSheath": "皱纹铝套",
+          "coreOptions": [
+            "1芯"
+          ],
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "acRes90": 0.48,
+              "ampacity": 240,
+              "capacitance": 0.11,
+              "scCurrent3s": 4.1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "acRes90": 0.34,
+              "ampacity": 295,
+              "capacitance": 0.118,
+              "scCurrent3s": 5.8
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "acRes90": 0.25,
+              "ampacity": 360,
+              "capacitance": 0.126,
+              "scCurrent3s": 7.8
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "acRes90": 0.2,
+              "ampacity": 410,
+              "capacitance": 0.134,
+              "scCurrent3s": 9.9
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "acRes90": 0.165,
+              "ampacity": 465,
+              "capacitance": 0.142,
+              "scCurrent3s": 12.4
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "acRes90": 0.134,
+              "ampacity": 520,
+              "capacitance": 0.15,
+              "scCurrent3s": 15.3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.104,
+              "ampacity": 605,
+              "capacitance": 0.162,
+              "scCurrent3s": 19.8
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.084,
+              "ampacity": 685,
+              "capacitance": 0.172,
+              "scCurrent3s": 24.8
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.066,
+              "ampacity": 785,
+              "capacitance": 0.186,
+              "scCurrent3s": 33
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "acRes90": 0.052,
+              "ampacity": 870,
+              "capacitance": 0.198,
+              "scCurrent3s": 41.3
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0283,
+              "acRes90": 0.041,
+              "ampacity": 950,
+              "capacitance": 0.214,
+              "scCurrent3s": 52
+            },
+            {
+              "section": 800,
+              "dcRes20": 0.0221,
+              "acRes90": 0.032,
+              "ampacity": 1020,
+              "capacitance": 0.23,
+              "scCurrent3s": 66
+            },
+            {
+              "section": 1000,
+              "dcRes20": 0.0176,
+              "acRes90": 0.025,
+              "ampacity": 1080,
+              "capacitance": 0.25,
+              "scCurrent3s": 82.5
+            },
+            {
+              "section": 1200,
+              "dcRes20": 0.0151,
+              "acRes90": 0.022,
+              "ampacity": 1150,
+              "capacitance": 0.268,
+              "scCurrent3s": 99
+            }
+          ]
+        },
+        {
+          "model": "YJV",
+          "name": "交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "38/66kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "1芯"
+          ],
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "acRes90": 0.48,
+              "ampacity": 220,
+              "inductance": 0.38,
+              "capacitance": 0.16
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "acRes90": 0.34,
+              "ampacity": 275,
+              "inductance": 0.37,
+              "capacitance": 0.17
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "acRes90": 0.25,
+              "ampacity": 340,
+              "inductance": 0.35,
+              "capacitance": 0.18
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "acRes90": 0.2,
+              "ampacity": 390,
+              "inductance": 0.34,
+              "capacitance": 0.19
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "acRes90": 0.16,
+              "ampacity": 445,
+              "inductance": 0.33,
+              "capacitance": 0.2
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "acRes90": 0.13,
+              "ampacity": 505,
+              "inductance": 0.32,
+              "capacitance": 0.21
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.1,
+              "ampacity": 590,
+              "inductance": 0.31,
+              "capacitance": 0.22
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.082,
+              "ampacity": 670,
+              "inductance": 0.3,
+              "capacitance": 0.23
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.065,
+              "ampacity": 770,
+              "inductance": 0.28,
+              "capacitance": 0.24
+            }
+          ]
+        },
+        {
+          "model": "YJV22",
+          "name": "交联聚乙烯绝缘钢带铠装电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "38/66kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "1芯50~1200mm²，3芯50~630mm²",
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "acRes90": 0.49,
+              "ampacity": 210,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "acRes90": 0.35,
+              "ampacity": 265,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "acRes90": 0.26,
+              "ampacity": 325,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "acRes90": 0.21,
+              "ampacity": 375,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "acRes90": 0.17,
+              "ampacity": 425,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "acRes90": 0.14,
+              "ampacity": 485,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.11,
+              "ampacity": 565,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.087,
+              "ampacity": 640,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.068,
+              "ampacity": 735,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 155,
+              "inductance": 0.4,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 195,
+              "inductance": 0.39,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 240,
+              "inductance": 0.37,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 275,
+              "inductance": 0.36,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 315,
+              "inductance": 0.35,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 355,
+              "inductance": 0.34,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 415,
+              "inductance": 0.33,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 470,
+              "inductance": 0.32,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 540,
+              "inductance": 0.3,
+              "coreCount": 3
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "ampacity": 610,
+              "inductance": 0.29,
+              "coreCount": 3
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0283,
+              "ampacity": 690,
+              "inductance": 0.28,
+              "coreCount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "35kV",
+      "um": "40.5kV",
+      "category": "中压",
+      "cables": [
+        {
+          "model": "YJV",
+          "name": "交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "26/35kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "单芯适用于26/35kV系统",
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "acRes90": 0.48,
+              "ampacity": 245,
+              "inductance": 0.4,
+              "capacitance": 0.14,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "acRes90": 0.34,
+              "ampacity": 310,
+              "inductance": 0.39,
+              "capacitance": 0.15,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "acRes90": 0.25,
+              "ampacity": 375,
+              "inductance": 0.37,
+              "capacitance": 0.16,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "acRes90": 0.2,
+              "ampacity": 430,
+              "inductance": 0.36,
+              "capacitance": 0.17,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "acRes90": 0.16,
+              "ampacity": 490,
+              "inductance": 0.35,
+              "capacitance": 0.18,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "acRes90": 0.13,
+              "ampacity": 555,
+              "inductance": 0.34,
+              "capacitance": 0.19,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.1,
+              "ampacity": 650,
+              "inductance": 0.33,
+              "capacitance": 0.2,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.082,
+              "ampacity": 740,
+              "inductance": 0.32,
+              "capacitance": 0.21,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.065,
+              "ampacity": 850,
+              "inductance": 0.3,
+              "capacitance": 0.22,
+              "coreCount": 1
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "acRes90": 0.05,
+              "ampacity": 960,
+              "inductance": 0.29,
+              "capacitance": 0.23,
+              "coreCount": 1
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0283,
+              "acRes90": 0.04,
+              "ampacity": 1100,
+              "inductance": 0.28,
+              "capacitance": 0.24,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 180,
+              "inductance": 0.38,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 225,
+              "inductance": 0.37,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 275,
+              "inductance": 0.35,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 315,
+              "inductance": 0.34,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 360,
+              "inductance": 0.33,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 410,
+              "inductance": 0.32,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 480,
+              "inductance": 0.31,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 540,
+              "inductance": 0.3,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 620,
+              "inductance": 0.28,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJLV",
+          "name": "交联聚乙烯绝缘铝芯电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "26/35kV",
+          "conductor": "Al",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "铝芯，载流量约为铜芯的77%",
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacity": 180,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacity": 230,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacity": 280,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacity": 320,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacity": 365,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacity": 415,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacity": 485,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacity": 555,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.0778,
+              "ampacity": 640,
+              "coreCount": 1
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0605,
+              "ampacity": 720,
+              "coreCount": 1
+            },
+            {
+              "section": 630,
+              "dcRes20": 0.0469,
+              "ampacity": 830,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacity": 135,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacity": 170,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacity": 205,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacity": 235,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacity": 270,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacity": 305,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacity": 360,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacity": 405,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.0778,
+              "ampacity": 465,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJV22",
+          "name": "交联聚乙烯绝缘钢带铠装电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "26/35kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "铠装结构，适用于直埋或机械防护场合",
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 230,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 295,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 355,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 410,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 465,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 525,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 615,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 700,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 805,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 170,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 215,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 260,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 300,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 340,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 390,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 455,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 510,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 590,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJLV22",
+          "name": "交联聚乙烯绝缘钢带铠装铝芯电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "26/35kV",
+          "conductor": "Al",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacity": 175,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacity": 220,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacity": 265,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacity": 305,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacity": 350,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacity": 395,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacity": 460,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacity": 525,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.0778,
+              "ampacity": 605,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacity": 130,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacity": 160,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacity": 195,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacity": 225,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacity": 255,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacity": 290,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacity": 340,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacity": 385,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.0778,
+              "ampacity": 440,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJY",
+          "name": "交联聚乙烯绝缘聚乙烯护套电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "26/35kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "sheath": "聚乙烯",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "聚乙烯护套，耐潮湿性能好",
+          "sections": [
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 240,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 305,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 370,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 425,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 485,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 550,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 640,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 730,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 840,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 175,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 220,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 270,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 310,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 355,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 405,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 475,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 530,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 610,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "LGJ",
+          "name": "钢芯铝绞线",
+          "type": "overhead_line",
+          "standard": "GB/T 1179-2017",
+          "conductor": "Al/Steel",
+          "structure": "圆线同心绞",
+          "note": "GB/T 1179-2017, 电晕临界截面要求: 35kV需校验",
+          "sections": [
+            {
+              "section": "35/6",
+              "alStruct": "6/2.72",
+              "steelStruct": "1/2.72",
+              "diameter": 8.16,
+              "weight": 141.0,
+              "dcRes20": 0.823,
+              "ampacity70": 190
+            },
+            {
+              "section": "50/8",
+              "alStruct": "6/3.20",
+              "steelStruct": "1/3.20",
+              "diameter": 9.6,
+              "weight": 195.1,
+              "dcRes20": 0.5946,
+              "ampacity70": 227
+            },
+            {
+              "section": "70/10",
+              "alStruct": "6/3.80",
+              "steelStruct": "1/3.80",
+              "diameter": 11.4,
+              "weight": 275.2,
+              "dcRes20": 0.4217,
+              "ampacity70": 284
+            },
+            {
+              "section": "95/15",
+              "alStruct": "26/2.15",
+              "steelStruct": "7/1.67",
+              "diameter": 13.61,
+              "weight": 380.8,
+              "dcRes20": 0.3058,
+              "ampacity70": 338
+            },
+            {
+              "section": "120/20",
+              "alStruct": "26/2.38",
+              "steelStruct": "7/1.85",
+              "diameter": 15.07,
+              "weight": 466.8,
+              "dcRes20": 0.2496,
+              "ampacity70": 380
+            },
+            {
+              "section": "150/25",
+              "alStruct": "26/2.70",
+              "steelStruct": "7/2.10",
+              "diameter": 17.1,
+              "weight": 601.0,
+              "dcRes20": 0.1939,
+              "ampacity70": 445
+            },
+            {
+              "section": "185/30",
+              "alStruct": "26/2.98",
+              "steelStruct": "7/2.32",
+              "diameter": 18.88,
+              "weight": 732.6,
+              "dcRes20": 0.1592,
+              "ampacity70": 505
+            },
+            {
+              "section": "240/30",
+              "alStruct": "24/3.60",
+              "steelStruct": "7/2.40",
+              "diameter": 21.6,
+              "weight": 922.2,
+              "dcRes20": 0.1181,
+              "ampacity70": 580
+            },
+            {
+              "section": "300/40",
+              "alStruct": "24/3.99",
+              "steelStruct": "7/2.66",
+              "diameter": 23.94,
+              "weight": 1133,
+              "dcRes20": 0.09614,
+              "ampacity70": 705
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "20kV",
+      "um": "24kV",
+      "category": "中压",
+      "cables": [
+        {
+          "model": "YJV",
+          "name": "交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "12/20kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "截面范围：单芯35~800mm²，三芯35~500mm²",
+          "sections": [
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "acRes90": 0.64,
+              "ampacity": 210,
+              "inductance": 0.42,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "acRes90": 0.48,
+              "ampacity": 250,
+              "inductance": 0.41,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "acRes90": 0.34,
+              "ampacity": 315,
+              "inductance": 0.39,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "acRes90": 0.25,
+              "ampacity": 385,
+              "inductance": 0.38,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "acRes90": 0.2,
+              "ampacity": 440,
+              "inductance": 0.36,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "acRes90": 0.16,
+              "ampacity": 500,
+              "inductance": 0.35,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "acRes90": 0.13,
+              "ampacity": 565,
+              "inductance": 0.34,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.1,
+              "ampacity": 660,
+              "inductance": 0.33,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.082,
+              "ampacity": 750,
+              "inductance": 0.32,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.065,
+              "ampacity": 860,
+              "inductance": 0.3,
+              "coreCount": 1
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "ampacity": 155,
+              "inductance": 0.42,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 185,
+              "inductance": 0.41,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 235,
+              "inductance": 0.39,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 285,
+              "inductance": 0.38,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 330,
+              "inductance": 0.36,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 375,
+              "inductance": 0.35,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 425,
+              "inductance": 0.34,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 495,
+              "inductance": 0.33,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 560,
+              "inductance": 0.32,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 645,
+              "inductance": 0.3,
+              "coreCount": 3
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "ampacity": 720,
+              "inductance": 0.29,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJV22",
+          "name": "交联聚乙烯绝缘钢带铠装电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "12/20kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "铠装结构，适用于直埋或机械防护场合",
+          "sections": [
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "ampacity": 200,
+              "coreCount": 1
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 240,
+              "coreCount": 1
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 300,
+              "coreCount": 1
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 365,
+              "coreCount": 1
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 420,
+              "coreCount": 1
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 475,
+              "coreCount": 1
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 540,
+              "coreCount": 1
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 630,
+              "coreCount": 1
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 710,
+              "coreCount": 1
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 815,
+              "coreCount": 1
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "ampacity": 145,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 175,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 220,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 270,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 310,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 355,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 400,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 470,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 530,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacity": 610,
+              "coreCount": 3
+            },
+            {
+              "section": 500,
+              "dcRes20": 0.0366,
+              "ampacity": 685,
+              "coreCount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "10kV",
+      "um": "12kV",
+      "category": "中压",
+      "cables": [
+        {
+          "model": "YJV",
+          "name": "交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "8.7/10kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "10kV配电系统最常用电缆型号",
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 0.727,
+              "acRes90": 0.9,
+              "ampacityAir": 137,
+              "ampacityBuried": 125,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "acRes90": 0.65,
+              "ampacityAir": 171,
+              "ampacityBuried": 155,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "acRes90": 0.48,
+              "ampacityAir": 200,
+              "ampacityBuried": 185,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "acRes90": 0.34,
+              "ampacityAir": 251,
+              "ampacityBuried": 230,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "acRes90": 0.247,
+              "ampacityAir": 302,
+              "ampacityBuried": 280,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "acRes90": 0.197,
+              "ampacityAir": 348,
+              "ampacityBuried": 315,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "acRes90": 0.162,
+              "ampacityAir": 399,
+              "ampacityBuried": 360,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "acRes90": 0.132,
+              "ampacityAir": 450,
+              "ampacityBuried": 405,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "acRes90": 0.102,
+              "ampacityAir": 530,
+              "ampacityBuried": 470,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "acRes90": 0.084,
+              "ampacityAir": 604,
+              "ampacityBuried": 530,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "acRes90": 0.066,
+              "ampacityAir": 701,
+              "ampacityBuried": 600,
+              "inductance": 0.265,
+              "capacitance": 0.28,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJV22",
+          "name": "交联聚乙烯绝缘钢带铠装电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "8.7/10kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "铠装结构，适用于直埋或机械防护场合",
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 0.727,
+              "ampacityAir": 130,
+              "ampacityBuried": 118,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "ampacityAir": 162,
+              "ampacityBuried": 147,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacityAir": 190,
+              "ampacityBuried": 175,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacityAir": 238,
+              "ampacityBuried": 218,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacityAir": 287,
+              "ampacityBuried": 265,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacityAir": 330,
+              "ampacityBuried": 300,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacityAir": 379,
+              "ampacityBuried": 342,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacityAir": 427,
+              "ampacityBuried": 385,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacityAir": 503,
+              "ampacityBuried": 446,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacityAir": 574,
+              "ampacityBuried": 504,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.047,
+              "ampacityAir": 666,
+              "ampacityBuried": 570,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJLV",
+          "name": "交联聚乙烯绝缘铝芯电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "8.7/10kV",
+          "conductor": "Al",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "3芯"
+          ],
+          "note": "铝芯，适用于对载流量要求较低的场合",
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 1.2,
+              "ampacityAir": 105,
+              "ampacityBuried": 95,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.868,
+              "ampacityAir": 130,
+              "ampacityBuried": 118,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacityAir": 155,
+              "ampacityBuried": 142,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacityAir": 195,
+              "ampacityBuried": 177,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacityAir": 235,
+              "ampacityBuried": 215,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacityAir": 270,
+              "ampacityBuried": 245,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacityAir": 310,
+              "ampacityBuried": 280,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacityAir": 350,
+              "ampacityBuried": 315,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacityAir": 415,
+              "ampacityBuried": 370,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacityAir": 475,
+              "ampacityBuried": 415,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.0778,
+              "ampacityAir": 550,
+              "ampacityBuried": 470,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJLV22",
+          "name": "交联聚乙烯绝缘钢带铠装铝芯电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "8.7/10kV",
+          "conductor": "Al",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 1.2,
+              "ampacityAir": 100,
+              "ampacityBuried": 90,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.868,
+              "ampacityAir": 123,
+              "ampacityBuried": 112,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacityAir": 147,
+              "ampacityBuried": 135,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacityAir": 185,
+              "ampacityBuried": 168,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacityAir": 223,
+              "ampacityBuried": 205,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacityAir": 256,
+              "ampacityBuried": 233,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacityAir": 294,
+              "ampacityBuried": 266,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacityAir": 332,
+              "ampacityBuried": 300,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacityAir": 395,
+              "ampacityBuried": 352,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacityAir": 451,
+              "ampacityBuried": 395,
+              "coreCount": 3
+            },
+            {
+              "section": 400,
+              "dcRes20": 0.0778,
+              "ampacityAir": 523,
+              "ampacityBuried": 447,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "JKLYJ",
+          "name": "架空绝缘电缆",
+          "type": "overhead_insulated",
+          "standard": "GB/T 14049-2008",
+          "voltage": "10kV",
+          "conductor": "Cu/Al",
+          "insulation": "XLPE",
+          "note": "铜芯或铝芯，用于架空绝缘线路",
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20Cu": 0.727,
+              "dcRes20Al": 1.2,
+              "ampacity": 130
+            },
+            {
+              "section": 35,
+              "dcRes20Cu": 0.524,
+              "dcRes20Al": 0.868,
+              "ampacity": 160
+            },
+            {
+              "section": 50,
+              "dcRes20Cu": 0.387,
+              "dcRes20Al": 0.641,
+              "ampacity": 195
+            },
+            {
+              "section": 70,
+              "dcRes20Cu": 0.268,
+              "dcRes20Al": 0.443,
+              "ampacity": 245
+            },
+            {
+              "section": 95,
+              "dcRes20Cu": 0.193,
+              "dcRes20Al": 0.32,
+              "ampacity": 300
+            },
+            {
+              "section": 120,
+              "dcRes20Cu": 0.153,
+              "dcRes20Al": 0.253,
+              "ampacity": 350
+            },
+            {
+              "section": 150,
+              "dcRes20Cu": 0.124,
+              "dcRes20Al": 0.206,
+              "ampacity": 400
+            },
+            {
+              "section": 185,
+              "dcRes20Cu": 0.0991,
+              "dcRes20Al": 0.164,
+              "ampacity": 460
+            },
+            {
+              "section": 240,
+              "dcRes20Cu": 0.0754,
+              "dcRes20Al": 0.125,
+              "ampacity": 550
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "voltage": "6kV",
+      "um": "7.2kV",
+      "category": "中压",
+      "cables": [
+        {
+          "model": "YJV",
+          "name": "交联聚乙烯绝缘电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "6/6kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "insulationThickness": "3.4mm",
+          "coreOptions": [
+            "1芯",
+            "3芯"
+          ],
+          "note": "绝缘厚度3.4mm，截面25~300参数同10kV，外径略小2-3mm",
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 0.727,
+              "ampacity": 140,
+              "inductance": 0.4,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "ampacity": 175,
+              "inductance": 0.385,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 205,
+              "inductance": 0.365,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 255,
+              "inductance": 0.35,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 308,
+              "inductance": 0.335,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 355,
+              "inductance": 0.322,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 405,
+              "inductance": 0.312,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 460,
+              "inductance": 0.3,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 540,
+              "inductance": 0.29,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 615,
+              "inductance": 0.28,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJV22",
+          "name": "交联聚乙烯绝缘钢带铠装电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "6/6kV",
+          "conductor": "Cu",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 0.727,
+              "ampacity": 133,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.524,
+              "ampacity": 166,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.387,
+              "ampacity": 195,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.268,
+              "ampacity": 242,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.193,
+              "ampacity": 292,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.153,
+              "ampacity": 337,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.124,
+              "ampacity": 385,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.0991,
+              "ampacity": 437,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.0754,
+              "ampacity": 513,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.0601,
+              "ampacity": 584,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJLV",
+          "name": "交联聚乙烯绝缘铝芯电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "6/6kV",
+          "conductor": "Al",
+          "insulation": "XLPE",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 1.2,
+              "ampacity": 108,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.868,
+              "ampacity": 135,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacity": 158,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacity": 196,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacity": 237,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacity": 273,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacity": 312,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacity": 354,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacity": 416,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacity": 473,
+              "coreCount": 3
+            }
+          ]
+        },
+        {
+          "model": "YJLV22",
+          "name": "交联聚乙烯绝缘钢带铠装铝芯电力电缆",
+          "type": "power_cable",
+          "standard": "GB/T 12706-2020",
+          "voltage": "6/6kV",
+          "conductor": "Al",
+          "insulation": "XLPE",
+          "armor": "钢带铠装",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "section": 25,
+              "dcRes20": 1.2,
+              "ampacity": 103,
+              "coreCount": 3
+            },
+            {
+              "section": 35,
+              "dcRes20": 0.868,
+              "ampacity": 128,
+              "coreCount": 3
+            },
+            {
+              "section": 50,
+              "dcRes20": 0.641,
+              "ampacity": 150,
+              "coreCount": 3
+            },
+            {
+              "section": 70,
+              "dcRes20": 0.443,
+              "ampacity": 186,
+              "coreCount": 3
+            },
+            {
+              "section": 95,
+              "dcRes20": 0.32,
+              "ampacity": 225,
+              "coreCount": 3
+            },
+            {
+              "section": 120,
+              "dcRes20": 0.253,
+              "ampacity": 260,
+              "coreCount": 3
+            },
+            {
+              "section": 150,
+              "dcRes20": 0.206,
+              "ampacity": 296,
+              "coreCount": 3
+            },
+            {
+              "section": 185,
+              "dcRes20": 0.164,
+              "ampacity": 336,
+              "coreCount": 3
+            },
+            {
+              "section": 240,
+              "dcRes20": 0.125,
+              "ampacity": 395,
+              "coreCount": 3
+            },
+            {
+              "section": 300,
+              "dcRes20": 0.1,
+              "ampacity": 449,
+              "coreCount": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auxiliaryData": {
+    "correctionFactors": {
+      "temperatureAir": {
+        "25": 1.18,
+        "30": 1.11,
+        "35": 1.05,
+        "40": 1.0,
+        "45": 0.94,
+        "50": 0.88,
+        "55": 0.82,
+        "60": 0.75
+      },
+      "temperatureBuried": {
+        "15": 1.1,
+        "20": 1.05,
+        "25": 1.0,
+        "30": 0.94,
+        "35": 0.88,
+        "40": 0.82
+      },
+      "soilThermalResistivity": {
+        "0.8": 1.05,
+        "1.0": 1.03,
+        "1.2": 1.0,
+        "1.5": 0.96,
+        "2.0": 0.9,
+        "2.5": 0.85,
+        "3.0": 0.8
+      },
+      "multipleCables": {
+        "1": 1.0,
+        "2": 0.9,
+        "3": 0.85,
+        "4": 0.82,
+        "5": 0.8,
+        "6": 0.78
+      }
+    },
+    "economicCurrentDensity": {
+      "overheadAl": [
+        1.65,
+        1.15,
+        0.9
+      ],
+      "overheadCu": [
+        3.0,
+        2.25,
+        1.75
+      ],
+      "cableAl": [
+        1.92,
+        1.73,
+        1.54
+      ],
+      "cableCu": [
+        2.5,
+        2.25,
+        2.0
+      ],
+      "tmaxRanges": [
+        "≤3000h",
+        "3000~5000h",
+        "≥5000h"
+      ]
+    },
+    "thermalStabilityK": {
+      "Cu_XLPE": 143,
+      "Cu_PVC": 115,
+      "Al_XLPE": 95,
+      "Al_PVC": 76,
+      "note": "S ≥ Ik√t / K, 铜XLPE:250℃, 铜PVC:160℃"
+    }
+  }
+}

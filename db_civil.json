@@ -1,0 +1,3425 @@
+{
+  "dbName": "工民建工程电线电缆数据库",
+  "description": "适用于民用建筑与工业建筑的中压和低压电线电缆查询，包含交联聚乙烯绝缘、聚氯乙烯绝缘、低烟无卤阻燃耐火等常用电线电缆型号的完整技术参数",
+  "version": "1.1",
+  "lastUpdated": "2026-06",
+  "referenceStandards": [
+    "GB/T 5023-2008 额定电压450/750V及以下聚氯乙烯绝缘电缆",
+    "GB/T 19666-2019 阻燃和耐火电线电缆或光缆通则",
+    "GB/T 12706-2020 额定电压1kV到35kV挤包绝缘电力电缆及附件",
+    "GB 31247-2014 电缆及光缆燃烧性能分级",
+    "JB/T 8734-2016 额定电压450/750V及以下聚氯乙烯绝缘电缆电线和软线",
+    "JGJ 16-2008 民用建筑电气设计规范"
+  ],
+  "categories": [
+    {
+      "id": "low_voltage_wire",
+      "type": "wire",
+      "name": "低压电线 (0.6/1kV以下)",
+      "description": "适用于民用与工业建筑低压配电、照明、动力回路的电线，额定电压450/750V及以下",
+      "models": [
+        {
+          "id": "BV",
+          "name": "铜芯聚氯乙烯绝缘电线",
+          "standard": "GB/T 5023.3-2008, JB/T 8734.2-2016",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "无",
+          "sections": [
+            {
+              "nominalSection": 1.5,
+              "conductorStructure": "1/1.37",
+              "insulationThickness": 0.7,
+              "outerDiameter": 2.9,
+              "dcResistance20": 12.1,
+              "ampacity30": 14
+            },
+            {
+              "nominalSection": 2.5,
+              "conductorStructure": "1/1.75",
+              "insulationThickness": 0.8,
+              "outerDiameter": 3.5,
+              "dcResistance20": 7.41,
+              "ampacity30": 19
+            },
+            {
+              "nominalSection": 4,
+              "conductorStructure": "1/2.21",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.0,
+              "dcResistance20": 4.61,
+              "ampacity30": 26
+            },
+            {
+              "nominalSection": 6,
+              "conductorStructure": "1/2.71",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.5,
+              "dcResistance20": 3.08,
+              "ampacity30": 33
+            },
+            {
+              "nominalSection": 10,
+              "conductorStructure": "7/1.35",
+              "insulationThickness": 1.0,
+              "outerDiameter": 5.8,
+              "dcResistance20": 1.83,
+              "ampacity30": 48
+            },
+            {
+              "nominalSection": 16,
+              "conductorStructure": "7/1.72",
+              "insulationThickness": 1.0,
+              "outerDiameter": 7.0,
+              "dcResistance20": 1.15,
+              "ampacity30": 65
+            },
+            {
+              "nominalSection": 25,
+              "conductorStructure": "7/2.24",
+              "insulationThickness": 1.2,
+              "outerDiameter": 8.9,
+              "dcResistance20": 0.727,
+              "ampacity30": 89
+            },
+            {
+              "nominalSection": 35,
+              "conductorStructure": "7/2.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 10.0,
+              "dcResistance20": 0.524,
+              "ampacity30": 110
+            },
+            {
+              "nominalSection": 50,
+              "conductorStructure": "7/2.95",
+              "insulationThickness": 1.4,
+              "outerDiameter": 11.7,
+              "dcResistance20": 0.387,
+              "ampacity30": 135
+            },
+            {
+              "nominalSection": 70,
+              "conductorStructure": "14/2.58",
+              "insulationThickness": 1.4,
+              "outerDiameter": 13.3,
+              "dcResistance20": 0.268,
+              "ampacity30": 175
+            },
+            {
+              "nominalSection": 95,
+              "conductorStructure": "19/2.66",
+              "insulationThickness": 1.6,
+              "outerDiameter": 15.6,
+              "dcResistance20": 0.193,
+              "ampacity30": 215
+            },
+            {
+              "nominalSection": 120,
+              "conductorStructure": "24/2.58",
+              "insulationThickness": 1.6,
+              "outerDiameter": 17.3,
+              "dcResistance20": 0.153,
+              "ampacity30": 250
+            },
+            {
+              "nominalSection": 150,
+              "conductorStructure": "24/2.88",
+              "insulationThickness": 1.8,
+              "outerDiameter": 19.3,
+              "dcResistance20": 0.124,
+              "ampacity30": 290
+            },
+            {
+              "nominalSection": 185,
+              "conductorStructure": "24/3.08",
+              "insulationThickness": 2.0,
+              "outerDiameter": 21.1,
+              "dcResistance20": 0.0991,
+              "ampacity30": 335
+            }
+          ]
+        },
+        {
+          "id": "BVR",
+          "name": "铜芯聚氯乙烯绝缘软电线",
+          "standard": "GB/T 5023.3-2008, JB/T 8734.2-2016",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "无",
+          "sections": [
+            {
+              "nominalSection": 2.5,
+              "conductorStructure": "19/0.4",
+              "insulationThickness": 0.8,
+              "outerDiameter": 3.8,
+              "dcResistance20": 7.41,
+              "ampacity30": 18
+            },
+            {
+              "nominalSection": 4,
+              "conductorStructure": "19/0.5",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.4,
+              "dcResistance20": 4.61,
+              "ampacity30": 25
+            },
+            {
+              "nominalSection": 6,
+              "conductorStructure": "19/0.6",
+              "insulationThickness": 0.8,
+              "outerDiameter": 5.0,
+              "dcResistance20": 3.08,
+              "ampacity30": 32
+            },
+            {
+              "nominalSection": 10,
+              "conductorStructure": "49/0.5",
+              "insulationThickness": 1.0,
+              "outerDiameter": 6.6,
+              "dcResistance20": 1.83,
+              "ampacity30": 46
+            },
+            {
+              "nominalSection": 16,
+              "conductorStructure": "49/0.64",
+              "insulationThickness": 1.0,
+              "outerDiameter": 8.0,
+              "dcResistance20": 1.15,
+              "ampacity30": 63
+            },
+            {
+              "nominalSection": 25,
+              "conductorStructure": "98/0.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 10.2,
+              "dcResistance20": 0.727,
+              "ampacity30": 86
+            },
+            {
+              "nominalSection": 35,
+              "conductorStructure": "133/0.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 11.7,
+              "dcResistance20": 0.524,
+              "ampacity30": 107
+            },
+            {
+              "nominalSection": 50,
+              "conductorStructure": "133/0.68",
+              "insulationThickness": 1.4,
+              "outerDiameter": 13.6,
+              "dcResistance20": 0.387,
+              "ampacity30": 132
+            }
+          ]
+        },
+        {
+          "id": "BYJ",
+          "name": "铜芯交联聚乙烯绝缘电线",
+          "standard": "JB/T 10491-2004",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "notes": "交联聚乙烯绝缘，工作温度90℃，载流量高于BV型电线",
+          "sections": [
+            {
+              "nominalSection": 1.5,
+              "conductorStructure": "1/1.37",
+              "insulationThickness": 0.7,
+              "outerDiameter": 2.9,
+              "dcResistance20": 12.1,
+              "ampacity30": 18
+            },
+            {
+              "nominalSection": 2.5,
+              "conductorStructure": "1/1.75",
+              "insulationThickness": 0.8,
+              "outerDiameter": 3.5,
+              "dcResistance20": 7.41,
+              "ampacity30": 25
+            },
+            {
+              "nominalSection": 4,
+              "conductorStructure": "1/2.21",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.0,
+              "dcResistance20": 4.61,
+              "ampacity30": 35
+            },
+            {
+              "nominalSection": 6,
+              "conductorStructure": "1/2.71",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.5,
+              "dcResistance20": 3.08,
+              "ampacity30": 45
+            },
+            {
+              "nominalSection": 10,
+              "conductorStructure": "7/1.35",
+              "insulationThickness": 1.0,
+              "outerDiameter": 5.8,
+              "dcResistance20": 1.83,
+              "ampacity30": 62
+            },
+            {
+              "nominalSection": 16,
+              "conductorStructure": "7/1.72",
+              "insulationThickness": 1.0,
+              "outerDiameter": 7.0,
+              "dcResistance20": 1.15,
+              "ampacity30": 82
+            },
+            {
+              "nominalSection": 25,
+              "conductorStructure": "7/2.24",
+              "insulationThickness": 1.2,
+              "outerDiameter": 8.9,
+              "dcResistance20": 0.727,
+              "ampacity30": 108
+            },
+            {
+              "nominalSection": 35,
+              "conductorStructure": "7/2.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 10.0,
+              "dcResistance20": 0.524,
+              "ampacity30": 135
+            },
+            {
+              "nominalSection": 50,
+              "conductorStructure": "7/2.95",
+              "insulationThickness": 1.4,
+              "outerDiameter": 11.7,
+              "dcResistance20": 0.387,
+              "ampacity30": 165
+            },
+            {
+              "nominalSection": 70,
+              "conductorStructure": "14/2.58",
+              "insulationThickness": 1.4,
+              "outerDiameter": 13.3,
+              "dcResistance20": 0.268,
+              "ampacity30": 210
+            },
+            {
+              "nominalSection": 95,
+              "conductorStructure": "19/2.66",
+              "insulationThickness": 1.6,
+              "outerDiameter": 15.6,
+              "dcResistance20": 0.193,
+              "ampacity30": 255
+            },
+            {
+              "nominalSection": 120,
+              "conductorStructure": "24/2.58",
+              "insulationThickness": 1.6,
+              "outerDiameter": 17.3,
+              "dcResistance20": 0.153,
+              "ampacity30": 295
+            },
+            {
+              "nominalSection": 150,
+              "conductorStructure": "24/2.88",
+              "insulationThickness": 1.8,
+              "outerDiameter": 19.3,
+              "dcResistance20": 0.124,
+              "ampacity30": 340
+            },
+            {
+              "nominalSection": 185,
+              "conductorStructure": "24/3.08",
+              "insulationThickness": 2.0,
+              "outerDiameter": 21.1,
+              "dcResistance20": 0.0991,
+              "ampacity30": 390
+            }
+          ]
+        },
+        {
+          "id": "WDZ-BYJ",
+          "name": "铜芯低烟无卤阻燃交联聚乙烯绝缘电线",
+          "standard": "JB/T 10491-2004, GB/T 19666-2019",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "无卤低烟阻燃聚烯烃(LSZH)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "WDZ(低烟无卤阻燃)",
+          "notes": "低烟无卤阻燃型，性能参数同BYJ，增加阻燃、低烟、无卤特性",
+          "sections": [
+            {
+              "nominalSection": 1.5,
+              "conductorStructure": "1/1.37",
+              "insulationThickness": 0.7,
+              "outerDiameter": 2.9,
+              "dcResistance20": 12.1,
+              "ampacity30": 18
+            },
+            {
+              "nominalSection": 2.5,
+              "conductorStructure": "1/1.75",
+              "insulationThickness": 0.8,
+              "outerDiameter": 3.5,
+              "dcResistance20": 7.41,
+              "ampacity30": 25
+            },
+            {
+              "nominalSection": 4,
+              "conductorStructure": "1/2.21",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.0,
+              "dcResistance20": 4.61,
+              "ampacity30": 35
+            },
+            {
+              "nominalSection": 6,
+              "conductorStructure": "1/2.71",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.5,
+              "dcResistance20": 3.08,
+              "ampacity30": 45
+            },
+            {
+              "nominalSection": 10,
+              "conductorStructure": "7/1.35",
+              "insulationThickness": 1.0,
+              "outerDiameter": 5.8,
+              "dcResistance20": 1.83,
+              "ampacity30": 62
+            },
+            {
+              "nominalSection": 16,
+              "conductorStructure": "7/1.72",
+              "insulationThickness": 1.0,
+              "outerDiameter": 7.0,
+              "dcResistance20": 1.15,
+              "ampacity30": 82
+            },
+            {
+              "nominalSection": 25,
+              "conductorStructure": "7/2.24",
+              "insulationThickness": 1.2,
+              "outerDiameter": 8.9,
+              "dcResistance20": 0.727,
+              "ampacity30": 108
+            },
+            {
+              "nominalSection": 35,
+              "conductorStructure": "7/2.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 10.0,
+              "dcResistance20": 0.524,
+              "ampacity30": 135
+            },
+            {
+              "nominalSection": 50,
+              "conductorStructure": "7/2.95",
+              "insulationThickness": 1.4,
+              "outerDiameter": 11.7,
+              "dcResistance20": 0.387,
+              "ampacity30": 165
+            },
+            {
+              "nominalSection": 70,
+              "conductorStructure": "14/2.58",
+              "insulationThickness": 1.4,
+              "outerDiameter": 13.3,
+              "dcResistance20": 0.268,
+              "ampacity30": 210
+            },
+            {
+              "nominalSection": 95,
+              "conductorStructure": "19/2.66",
+              "insulationThickness": 1.6,
+              "outerDiameter": 15.6,
+              "dcResistance20": 0.193,
+              "ampacity30": 255
+            },
+            {
+              "nominalSection": 120,
+              "conductorStructure": "24/2.58",
+              "insulationThickness": 1.6,
+              "outerDiameter": 17.3,
+              "dcResistance20": 0.153,
+              "ampacity30": 295
+            },
+            {
+              "nominalSection": 150,
+              "conductorStructure": "24/2.88",
+              "insulationThickness": 1.8,
+              "outerDiameter": 19.3,
+              "dcResistance20": 0.124,
+              "ampacity30": 340
+            },
+            {
+              "nominalSection": 185,
+              "conductorStructure": "24/3.08",
+              "insulationThickness": 2.0,
+              "outerDiameter": 21.1,
+              "dcResistance20": 0.0991,
+              "ampacity30": 390
+            }
+          ]
+        },
+        {
+          "id": "NH-BV",
+          "name": "铜芯耐火聚氯乙烯绝缘电线",
+          "standard": "GB/T 5023.3-2008, GB/T 19666-2019",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)+耐火层",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "NH(耐火)",
+          "notes": "耐火型，在火焰燃烧条件下仍能保持线路完整性，参数同BV，外径略大",
+          "sections": [
+            {
+              "nominalSection": 1.5,
+              "conductorStructure": "1/1.37",
+              "insulationThickness": 0.7,
+              "outerDiameter": 3.1,
+              "dcResistance20": 12.1,
+              "ampacity30": 14
+            },
+            {
+              "nominalSection": 2.5,
+              "conductorStructure": "1/1.75",
+              "insulationThickness": 0.8,
+              "outerDiameter": 3.7,
+              "dcResistance20": 7.41,
+              "ampacity30": 19
+            },
+            {
+              "nominalSection": 4,
+              "conductorStructure": "1/2.21",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.2,
+              "dcResistance20": 4.61,
+              "ampacity30": 26
+            },
+            {
+              "nominalSection": 6,
+              "conductorStructure": "1/2.71",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.7,
+              "dcResistance20": 3.08,
+              "ampacity30": 33
+            },
+            {
+              "nominalSection": 10,
+              "conductorStructure": "7/1.35",
+              "insulationThickness": 1.0,
+              "outerDiameter": 6.0,
+              "dcResistance20": 1.83,
+              "ampacity30": 48
+            },
+            {
+              "nominalSection": 16,
+              "conductorStructure": "7/1.72",
+              "insulationThickness": 1.0,
+              "outerDiameter": 7.2,
+              "dcResistance20": 1.15,
+              "ampacity30": 65
+            },
+            {
+              "nominalSection": 25,
+              "conductorStructure": "7/2.24",
+              "insulationThickness": 1.2,
+              "outerDiameter": 9.1,
+              "dcResistance20": 0.727,
+              "ampacity30": 89
+            },
+            {
+              "nominalSection": 35,
+              "conductorStructure": "7/2.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 10.2,
+              "dcResistance20": 0.524,
+              "ampacity30": 110
+            },
+            {
+              "nominalSection": 50,
+              "conductorStructure": "7/2.95",
+              "insulationThickness": 1.4,
+              "outerDiameter": 11.9,
+              "dcResistance20": 0.387,
+              "ampacity30": 135
+            },
+            {
+              "nominalSection": 70,
+              "conductorStructure": "14/2.58",
+              "insulationThickness": 1.4,
+              "outerDiameter": 13.5,
+              "dcResistance20": 0.268,
+              "ampacity30": 175
+            },
+            {
+              "nominalSection": 95,
+              "conductorStructure": "19/2.66",
+              "insulationThickness": 1.6,
+              "outerDiameter": 15.8,
+              "dcResistance20": 0.193,
+              "ampacity30": 215
+            },
+            {
+              "nominalSection": 120,
+              "conductorStructure": "24/2.58",
+              "insulationThickness": 1.6,
+              "outerDiameter": 17.5,
+              "dcResistance20": 0.153,
+              "ampacity30": 250
+            },
+            {
+              "nominalSection": 150,
+              "conductorStructure": "24/2.88",
+              "insulationThickness": 1.8,
+              "outerDiameter": 19.5,
+              "dcResistance20": 0.124,
+              "ampacity30": 290
+            },
+            {
+              "nominalSection": 185,
+              "conductorStructure": "24/3.08",
+              "insulationThickness": 2.0,
+              "outerDiameter": 21.3,
+              "dcResistance20": 0.0991,
+              "ampacity30": 335
+            }
+          ]
+        },
+        {
+          "id": "ZR-BV",
+          "name": "铜芯阻燃聚氯乙烯绝缘电线",
+          "standard": "GB/T 5023.3-2008, GB/T 19666-2019",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "阻燃聚氯乙烯(ZR-PVC)",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "ZC/ZB/ZA(阻燃，分A/B/C三级)",
+          "notes": "阻燃型，参数同BV，绝缘材料为阻燃PVC",
+          "sections": [
+            {
+              "nominalSection": 1.5,
+              "conductorStructure": "1/1.37",
+              "insulationThickness": 0.7,
+              "outerDiameter": 2.9,
+              "dcResistance20": 12.1,
+              "ampacity30": 14
+            },
+            {
+              "nominalSection": 2.5,
+              "conductorStructure": "1/1.75",
+              "insulationThickness": 0.8,
+              "outerDiameter": 3.5,
+              "dcResistance20": 7.41,
+              "ampacity30": 19
+            },
+            {
+              "nominalSection": 4,
+              "conductorStructure": "1/2.21",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.0,
+              "dcResistance20": 4.61,
+              "ampacity30": 26
+            },
+            {
+              "nominalSection": 6,
+              "conductorStructure": "1/2.71",
+              "insulationThickness": 0.8,
+              "outerDiameter": 4.5,
+              "dcResistance20": 3.08,
+              "ampacity30": 33
+            },
+            {
+              "nominalSection": 10,
+              "conductorStructure": "7/1.35",
+              "insulationThickness": 1.0,
+              "outerDiameter": 5.8,
+              "dcResistance20": 1.83,
+              "ampacity30": 48
+            },
+            {
+              "nominalSection": 16,
+              "conductorStructure": "7/1.72",
+              "insulationThickness": 1.0,
+              "outerDiameter": 7.0,
+              "dcResistance20": 1.15,
+              "ampacity30": 65
+            },
+            {
+              "nominalSection": 25,
+              "conductorStructure": "7/2.24",
+              "insulationThickness": 1.2,
+              "outerDiameter": 8.9,
+              "dcResistance20": 0.727,
+              "ampacity30": 89
+            },
+            {
+              "nominalSection": 35,
+              "conductorStructure": "7/2.58",
+              "insulationThickness": 1.2,
+              "outerDiameter": 10.0,
+              "dcResistance20": 0.524,
+              "ampacity30": 110
+            },
+            {
+              "nominalSection": 50,
+              "conductorStructure": "7/2.95",
+              "insulationThickness": 1.4,
+              "outerDiameter": 11.7,
+              "dcResistance20": 0.387,
+              "ampacity30": 135
+            },
+            {
+              "nominalSection": 70,
+              "conductorStructure": "14/2.58",
+              "insulationThickness": 1.4,
+              "outerDiameter": 13.3,
+              "dcResistance20": 0.268,
+              "ampacity30": 175
+            },
+            {
+              "nominalSection": 95,
+              "conductorStructure": "19/2.66",
+              "insulationThickness": 1.6,
+              "outerDiameter": 15.6,
+              "dcResistance20": 0.193,
+              "ampacity30": 215
+            },
+            {
+              "nominalSection": 120,
+              "conductorStructure": "24/2.58",
+              "insulationThickness": 1.6,
+              "outerDiameter": 17.3,
+              "dcResistance20": 0.153,
+              "ampacity30": 250
+            },
+            {
+              "nominalSection": 150,
+              "conductorStructure": "24/2.88",
+              "insulationThickness": 1.8,
+              "outerDiameter": 19.3,
+              "dcResistance20": 0.124,
+              "ampacity30": 290
+            },
+            {
+              "nominalSection": 185,
+              "conductorStructure": "24/3.08",
+              "insulationThickness": 2.0,
+              "outerDiameter": 21.1,
+              "dcResistance20": 0.0991,
+              "ampacity30": 335
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low_voltage_cable",
+      "type": "cable",
+      "name": "低压电缆 (0.6/1kV)",
+      "description": "适用于额定电压0.6/1kV的低压配电系统，包括电力电缆、阻燃电缆、耐火电缆、低烟无卤电缆等",
+      "models": [
+        {
+          "id": "YJV-0.6/1kV",
+          "name": "铜芯交联聚乙烯绝缘聚氯乙烯护套电力电缆",
+          "standard": "GB/T 12706.1-2020",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "3+1芯",
+            "3+2芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 2.5,
+              "dcResistanceCu20": 7.41,
+              "dcResistanceAl20": 12.1,
+              "ampacityAirCu": 30,
+              "ampacitySoilCu": 40,
+              "ampacityAirAl": 25,
+              "ampacitySoilAl": 32,
+              "outerDiameter3Core": 10.8,
+              "inductance": null
+            },
+            {
+              "nominalSection": 4,
+              "dcResistanceCu20": 4.61,
+              "dcResistanceAl20": 7.41,
+              "ampacityAirCu": 42,
+              "ampacitySoilCu": 55,
+              "ampacityAirAl": 32,
+              "ampacitySoilAl": 45,
+              "outerDiameter3Core": 11.7,
+              "inductance": null
+            },
+            {
+              "nominalSection": 6,
+              "dcResistanceCu20": 3.08,
+              "dcResistanceAl20": 4.61,
+              "ampacityAirCu": 54,
+              "ampacitySoilCu": 65,
+              "ampacityAirAl": 42,
+              "ampacitySoilAl": 52,
+              "outerDiameter3Core": 13.0,
+              "inductance": null
+            },
+            {
+              "nominalSection": 10,
+              "dcResistanceCu20": 1.83,
+              "dcResistanceAl20": 3.08,
+              "ampacityAirCu": 76,
+              "ampacitySoilCu": 90,
+              "ampacityAirAl": 60,
+              "ampacitySoilAl": 72,
+              "outerDiameter3Core": 16.2,
+              "inductance": null
+            },
+            {
+              "nominalSection": 16,
+              "dcResistanceCu20": 1.15,
+              "dcResistanceAl20": 1.91,
+              "ampacityAirCu": 100,
+              "ampacitySoilCu": 115,
+              "ampacityAirAl": 78,
+              "ampacitySoilAl": 90,
+              "outerDiameter3Core": 18.6,
+              "inductance": null
+            },
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 130,
+              "ampacitySoilCu": 145,
+              "ampacityAirAl": 105,
+              "ampacitySoilAl": 115,
+              "outerDiameter3Core": 22.6,
+              "inductance": 0.34
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 160,
+              "ampacitySoilCu": 175,
+              "ampacityAirAl": 125,
+              "ampacitySoilAl": 135,
+              "outerDiameter3Core": 25.2,
+              "inductance": 0.33
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 190,
+              "ampacitySoilCu": 210,
+              "ampacityAirAl": 150,
+              "ampacitySoilAl": 160,
+              "outerDiameter3Core": 28.4,
+              "inductance": 0.32
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 250,
+              "ampacitySoilCu": 250,
+              "ampacityAirAl": 190,
+              "ampacitySoilAl": 200,
+              "outerDiameter3Core": 30.6,
+              "inductance": 0.31
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 300,
+              "ampacitySoilCu": 285,
+              "ampacityAirAl": 240,
+              "ampacitySoilAl": 230,
+              "outerDiameter3Core": 34.8,
+              "inductance": 0.3
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 350,
+              "ampacitySoilCu": 330,
+              "ampacityAirAl": 290,
+              "ampacitySoilAl": 260,
+              "outerDiameter3Core": 38.6,
+              "inductance": 0.29
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 400,
+              "ampacitySoilCu": 375,
+              "ampacityAirAl": 330,
+              "ampacitySoilAl": 300,
+              "outerDiameter3Core": 42.7,
+              "inductance": 0.28
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 460,
+              "ampacitySoilCu": 420,
+              "ampacityAirAl": 370,
+              "ampacitySoilAl": 340,
+              "outerDiameter3Core": 47.5,
+              "inductance": 0.27
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 550,
+              "ampacitySoilCu": 500,
+              "ampacityAirAl": 440,
+              "ampacitySoilAl": 400,
+              "outerDiameter3Core": 53.5,
+              "inductance": 0.26
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 600,
+              "ampacitySoilCu": 580,
+              "ampacityAirAl": 560,
+              "ampacitySoilAl": 510,
+              "outerDiameter3Core": 59.2,
+              "inductance": 0.25
+            }
+          ]
+        },
+        {
+          "id": "YJV22-0.6/1kV",
+          "name": "铜芯交联聚乙烯绝缘钢带铠装聚氯乙烯护套电力电缆",
+          "standard": "GB/T 12706.1-2020",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)+钢带铠装",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "notes": "钢带铠装，载流量略低于非铠装YJV，外径稍大",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "3+1芯",
+            "3+2芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 4,
+              "dcResistanceCu20": 4.61,
+              "dcResistanceAl20": 7.41,
+              "ampacityAirCu": 38,
+              "ampacitySoilCu": 48,
+              "ampacityAirAl": 29,
+              "ampacitySoilAl": 40,
+              "outerDiameter3Core": 14.0,
+              "inductance": null
+            },
+            {
+              "nominalSection": 6,
+              "dcResistanceCu20": 3.08,
+              "dcResistanceAl20": 4.61,
+              "ampacityAirCu": 49,
+              "ampacitySoilCu": 58,
+              "ampacityAirAl": 38,
+              "ampacitySoilAl": 47,
+              "outerDiameter3Core": 15.2,
+              "inductance": null
+            },
+            {
+              "nominalSection": 10,
+              "dcResistanceCu20": 1.83,
+              "dcResistanceAl20": 3.08,
+              "ampacityAirCu": 68,
+              "ampacitySoilCu": 80,
+              "ampacityAirAl": 54,
+              "ampacitySoilAl": 65,
+              "outerDiameter3Core": 18.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 16,
+              "dcResistanceCu20": 1.15,
+              "dcResistanceAl20": 1.91,
+              "ampacityAirCu": 92,
+              "ampacitySoilCu": 103,
+              "ampacityAirAl": 70,
+              "ampacitySoilAl": 82,
+              "outerDiameter3Core": 20.8,
+              "inductance": null
+            },
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 117,
+              "ampacitySoilCu": 130,
+              "ampacityAirAl": 95,
+              "ampacitySoilAl": 104,
+              "outerDiameter3Core": 24.8,
+              "inductance": 0.34
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 144,
+              "ampacitySoilCu": 158,
+              "ampacityAirAl": 113,
+              "ampacitySoilAl": 122,
+              "outerDiameter3Core": 27.5,
+              "inductance": 0.33
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 171,
+              "ampacitySoilCu": 189,
+              "ampacityAirAl": 135,
+              "ampacitySoilAl": 144,
+              "outerDiameter3Core": 30.8,
+              "inductance": 0.32
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 225,
+              "ampacitySoilCu": 225,
+              "ampacityAirAl": 171,
+              "ampacitySoilAl": 180,
+              "outerDiameter3Core": 33.0,
+              "inductance": 0.31
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 270,
+              "ampacitySoilCu": 257,
+              "ampacityAirAl": 216,
+              "ampacitySoilAl": 207,
+              "outerDiameter3Core": 37.5,
+              "inductance": 0.3
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 315,
+              "ampacitySoilCu": 297,
+              "ampacityAirAl": 261,
+              "ampacitySoilAl": 234,
+              "outerDiameter3Core": 41.2,
+              "inductance": 0.29
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 360,
+              "ampacitySoilCu": 338,
+              "ampacityAirAl": 297,
+              "ampacitySoilAl": 270,
+              "outerDiameter3Core": 45.5,
+              "inductance": 0.28
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 414,
+              "ampacitySoilCu": 378,
+              "ampacityAirAl": 333,
+              "ampacitySoilAl": 306,
+              "outerDiameter3Core": 50.2,
+              "inductance": 0.27
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 495,
+              "ampacitySoilCu": 450,
+              "ampacityAirAl": 396,
+              "ampacitySoilAl": 360,
+              "outerDiameter3Core": 56.5,
+              "inductance": 0.26
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 540,
+              "ampacitySoilCu": 522,
+              "ampacityAirAl": 504,
+              "ampacitySoilAl": 459,
+              "outerDiameter3Core": 62.5,
+              "inductance": 0.25
+            }
+          ]
+        },
+        {
+          "id": "WDZ-YJY-0.6/1kV",
+          "name": "铜芯低烟无卤阻燃交联聚乙烯绝缘聚乙烯护套电力电缆",
+          "standard": "GB/T 12706.1-2020, GB/T 19666-2019",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "低烟无卤阻燃聚烯烃(LSZH)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "WDZ(低烟无卤阻燃)",
+          "notes": "低烟无卤阻燃型，载流量同YJV，燃烧时发烟量低、无卤素气体释放",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "3+1芯",
+            "3+2芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 2.5,
+              "dcResistanceCu20": 7.41,
+              "dcResistanceAl20": 12.1,
+              "ampacityAirCu": 30,
+              "ampacitySoilCu": 40,
+              "ampacityAirAl": 25,
+              "ampacitySoilAl": 32,
+              "outerDiameter3Core": 10.8,
+              "inductance": null
+            },
+            {
+              "nominalSection": 4,
+              "dcResistanceCu20": 4.61,
+              "dcResistanceAl20": 7.41,
+              "ampacityAirCu": 42,
+              "ampacitySoilCu": 55,
+              "ampacityAirAl": 32,
+              "ampacitySoilAl": 45,
+              "outerDiameter3Core": 11.7,
+              "inductance": null
+            },
+            {
+              "nominalSection": 6,
+              "dcResistanceCu20": 3.08,
+              "dcResistanceAl20": 4.61,
+              "ampacityAirCu": 54,
+              "ampacitySoilCu": 65,
+              "ampacityAirAl": 42,
+              "ampacitySoilAl": 52,
+              "outerDiameter3Core": 13.0,
+              "inductance": null
+            },
+            {
+              "nominalSection": 10,
+              "dcResistanceCu20": 1.83,
+              "dcResistanceAl20": 3.08,
+              "ampacityAirCu": 76,
+              "ampacitySoilCu": 90,
+              "ampacityAirAl": 60,
+              "ampacitySoilAl": 72,
+              "outerDiameter3Core": 16.2,
+              "inductance": null
+            },
+            {
+              "nominalSection": 16,
+              "dcResistanceCu20": 1.15,
+              "dcResistanceAl20": 1.91,
+              "ampacityAirCu": 100,
+              "ampacitySoilCu": 115,
+              "ampacityAirAl": 78,
+              "ampacitySoilAl": 90,
+              "outerDiameter3Core": 18.6,
+              "inductance": null
+            },
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 130,
+              "ampacitySoilCu": 145,
+              "ampacityAirAl": 105,
+              "ampacitySoilAl": 115,
+              "outerDiameter3Core": 22.6,
+              "inductance": 0.34
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 160,
+              "ampacitySoilCu": 175,
+              "ampacityAirAl": 125,
+              "ampacitySoilAl": 135,
+              "outerDiameter3Core": 25.2,
+              "inductance": 0.33
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 190,
+              "ampacitySoilCu": 210,
+              "ampacityAirAl": 150,
+              "ampacitySoilAl": 160,
+              "outerDiameter3Core": 28.4,
+              "inductance": 0.32
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 250,
+              "ampacitySoilCu": 250,
+              "ampacityAirAl": 190,
+              "ampacitySoilAl": 200,
+              "outerDiameter3Core": 30.6,
+              "inductance": 0.31
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 300,
+              "ampacitySoilCu": 285,
+              "ampacityAirAl": 240,
+              "ampacitySoilAl": 230,
+              "outerDiameter3Core": 34.8,
+              "inductance": 0.3
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 350,
+              "ampacitySoilCu": 330,
+              "ampacityAirAl": 290,
+              "ampacitySoilAl": 260,
+              "outerDiameter3Core": 38.6,
+              "inductance": 0.29
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 400,
+              "ampacitySoilCu": 375,
+              "ampacityAirAl": 330,
+              "ampacitySoilAl": 300,
+              "outerDiameter3Core": 42.7,
+              "inductance": 0.28
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 460,
+              "ampacitySoilCu": 420,
+              "ampacityAirAl": 370,
+              "ampacitySoilAl": 340,
+              "outerDiameter3Core": 47.5,
+              "inductance": 0.27
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 550,
+              "ampacitySoilCu": 500,
+              "ampacityAirAl": 440,
+              "ampacitySoilAl": 400,
+              "outerDiameter3Core": 53.5,
+              "inductance": 0.26
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 600,
+              "ampacitySoilCu": 580,
+              "ampacityAirAl": 560,
+              "ampacitySoilAl": 510,
+              "outerDiameter3Core": 59.2,
+              "inductance": 0.25
+            }
+          ]
+        },
+        {
+          "id": "WDZN-YJY-0.6/1kV",
+          "name": "铜芯低烟无卤阻燃耐火交联聚乙烯绝缘聚乙烯护套电力电缆",
+          "standard": "GB/T 12706.1-2020, GB/T 19666-2019",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)+耐火层",
+          "sheathMaterial": "低烟无卤阻燃聚烯烃(LSZH)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "WDZN(低烟无卤阻燃耐火)",
+          "notes": "低烟无卤阻燃耐火型，载流量略低于YJV（约90%），在火焰条件下保持线路完整性",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "3+1芯",
+            "3+2芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 2.5,
+              "dcResistanceCu20": 7.41,
+              "dcResistanceAl20": 12.1,
+              "ampacityAirCu": 27,
+              "ampacitySoilCu": 36,
+              "ampacityAirAl": 23,
+              "ampacitySoilAl": 29,
+              "outerDiameter3Core": 11.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 4,
+              "dcResistanceCu20": 4.61,
+              "dcResistanceAl20": 7.41,
+              "ampacityAirCu": 38,
+              "ampacitySoilCu": 50,
+              "ampacityAirAl": 29,
+              "ampacitySoilAl": 41,
+              "outerDiameter3Core": 12.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 6,
+              "dcResistanceCu20": 3.08,
+              "dcResistanceAl20": 4.61,
+              "ampacityAirCu": 49,
+              "ampacitySoilCu": 59,
+              "ampacityAirAl": 38,
+              "ampacitySoilAl": 47,
+              "outerDiameter3Core": 13.8,
+              "inductance": null
+            },
+            {
+              "nominalSection": 10,
+              "dcResistanceCu20": 1.83,
+              "dcResistanceAl20": 3.08,
+              "ampacityAirCu": 68,
+              "ampacitySoilCu": 81,
+              "ampacityAirAl": 54,
+              "ampacitySoilAl": 65,
+              "outerDiameter3Core": 17.0,
+              "inductance": null
+            },
+            {
+              "nominalSection": 16,
+              "dcResistanceCu20": 1.15,
+              "dcResistanceAl20": 1.91,
+              "ampacityAirCu": 90,
+              "ampacitySoilCu": 104,
+              "ampacityAirAl": 70,
+              "ampacitySoilAl": 81,
+              "outerDiameter3Core": 19.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 117,
+              "ampacitySoilCu": 131,
+              "ampacityAirAl": 95,
+              "ampacitySoilAl": 104,
+              "outerDiameter3Core": 23.8,
+              "inductance": 0.34
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 144,
+              "ampacitySoilCu": 158,
+              "ampacityAirAl": 113,
+              "ampacitySoilAl": 122,
+              "outerDiameter3Core": 26.5,
+              "inductance": 0.33
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 171,
+              "ampacitySoilCu": 189,
+              "ampacityAirAl": 135,
+              "ampacitySoilAl": 144,
+              "outerDiameter3Core": 29.8,
+              "inductance": 0.32
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 225,
+              "ampacitySoilCu": 225,
+              "ampacityAirAl": 171,
+              "ampacitySoilAl": 180,
+              "outerDiameter3Core": 32.2,
+              "inductance": 0.31
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 270,
+              "ampacitySoilCu": 257,
+              "ampacityAirAl": 216,
+              "ampacitySoilAl": 207,
+              "outerDiameter3Core": 36.5,
+              "inductance": 0.3
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 315,
+              "ampacitySoilCu": 297,
+              "ampacityAirAl": 261,
+              "ampacitySoilAl": 234,
+              "outerDiameter3Core": 40.5,
+              "inductance": 0.29
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 360,
+              "ampacitySoilCu": 338,
+              "ampacityAirAl": 297,
+              "ampacitySoilAl": 270,
+              "outerDiameter3Core": 44.8,
+              "inductance": 0.28
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 414,
+              "ampacitySoilCu": 378,
+              "ampacityAirAl": 333,
+              "ampacitySoilAl": 306,
+              "outerDiameter3Core": 49.9,
+              "inductance": 0.27
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 495,
+              "ampacitySoilCu": 450,
+              "ampacityAirAl": 396,
+              "ampacitySoilAl": 360,
+              "outerDiameter3Core": 56.2,
+              "inductance": 0.26
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 540,
+              "ampacitySoilCu": 522,
+              "ampacityAirAl": 504,
+              "ampacitySoilAl": 459,
+              "outerDiameter3Core": 62.2,
+              "inductance": 0.25
+            }
+          ]
+        },
+        {
+          "id": "ZR-YJV-0.6/1kV",
+          "name": "铜芯阻燃交联聚乙烯绝缘聚氯乙烯护套电力电缆",
+          "standard": "GB/T 12706.1-2020, GB/T 19666-2019",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "阻燃聚氯乙烯(ZR-PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "ZC/ZB/ZA(阻燃，分A/B/C三级)",
+          "notes": "阻燃型，载流量同YJV，护套材料为阻燃PVC",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "3+1芯",
+            "3+2芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 2.5,
+              "dcResistanceCu20": 7.41,
+              "dcResistanceAl20": 12.1,
+              "ampacityAirCu": 30,
+              "ampacitySoilCu": 40,
+              "ampacityAirAl": 25,
+              "ampacitySoilAl": 32,
+              "outerDiameter3Core": 10.8,
+              "inductance": null
+            },
+            {
+              "nominalSection": 4,
+              "dcResistanceCu20": 4.61,
+              "dcResistanceAl20": 7.41,
+              "ampacityAirCu": 42,
+              "ampacitySoilCu": 55,
+              "ampacityAirAl": 32,
+              "ampacitySoilAl": 45,
+              "outerDiameter3Core": 11.7,
+              "inductance": null
+            },
+            {
+              "nominalSection": 6,
+              "dcResistanceCu20": 3.08,
+              "dcResistanceAl20": 4.61,
+              "ampacityAirCu": 54,
+              "ampacitySoilCu": 65,
+              "ampacityAirAl": 42,
+              "ampacitySoilAl": 52,
+              "outerDiameter3Core": 13.0,
+              "inductance": null
+            },
+            {
+              "nominalSection": 10,
+              "dcResistanceCu20": 1.83,
+              "dcResistanceAl20": 3.08,
+              "ampacityAirCu": 76,
+              "ampacitySoilCu": 90,
+              "ampacityAirAl": 60,
+              "ampacitySoilAl": 72,
+              "outerDiameter3Core": 16.2,
+              "inductance": null
+            },
+            {
+              "nominalSection": 16,
+              "dcResistanceCu20": 1.15,
+              "dcResistanceAl20": 1.91,
+              "ampacityAirCu": 100,
+              "ampacitySoilCu": 115,
+              "ampacityAirAl": 78,
+              "ampacitySoilAl": 90,
+              "outerDiameter3Core": 18.6,
+              "inductance": null
+            },
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 130,
+              "ampacitySoilCu": 145,
+              "ampacityAirAl": 105,
+              "ampacitySoilAl": 115,
+              "outerDiameter3Core": 22.6,
+              "inductance": 0.34
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 160,
+              "ampacitySoilCu": 175,
+              "ampacityAirAl": 125,
+              "ampacitySoilAl": 135,
+              "outerDiameter3Core": 25.2,
+              "inductance": 0.33
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 190,
+              "ampacitySoilCu": 210,
+              "ampacityAirAl": 150,
+              "ampacitySoilAl": 160,
+              "outerDiameter3Core": 28.4,
+              "inductance": 0.32
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 250,
+              "ampacitySoilCu": 250,
+              "ampacityAirAl": 190,
+              "ampacitySoilAl": 200,
+              "outerDiameter3Core": 30.6,
+              "inductance": 0.31
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 300,
+              "ampacitySoilCu": 285,
+              "ampacityAirAl": 240,
+              "ampacitySoilAl": 230,
+              "outerDiameter3Core": 34.8,
+              "inductance": 0.3
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 350,
+              "ampacitySoilCu": 330,
+              "ampacityAirAl": 290,
+              "ampacitySoilAl": 260,
+              "outerDiameter3Core": 38.6,
+              "inductance": 0.29
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 400,
+              "ampacitySoilCu": 375,
+              "ampacityAirAl": 330,
+              "ampacitySoilAl": 300,
+              "outerDiameter3Core": 42.7,
+              "inductance": 0.28
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 460,
+              "ampacitySoilCu": 420,
+              "ampacityAirAl": 370,
+              "ampacitySoilAl": 340,
+              "outerDiameter3Core": 47.5,
+              "inductance": 0.27
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 550,
+              "ampacitySoilCu": 500,
+              "ampacityAirAl": 440,
+              "ampacitySoilAl": 400,
+              "outerDiameter3Core": 53.5,
+              "inductance": 0.26
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 600,
+              "ampacitySoilCu": 580,
+              "ampacityAirAl": 560,
+              "ampacitySoilAl": 510,
+              "outerDiameter3Core": 59.2,
+              "inductance": 0.25
+            }
+          ]
+        },
+        {
+          "id": "NH-YJV-0.6/1kV",
+          "name": "铜芯耐火交联聚乙烯绝缘聚氯乙烯护套电力电缆",
+          "standard": "GB/T 12706.1-2020, GB/T 19666-2019",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)+耐火层",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "NH(耐火)",
+          "notes": "耐火型，载流量约为YJV的90%，在火焰条件下保持线路完整性",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "3+1芯",
+            "3+2芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 2.5,
+              "dcResistanceCu20": 7.41,
+              "dcResistanceAl20": 12.1,
+              "ampacityAirCu": 27,
+              "ampacitySoilCu": 36,
+              "ampacityAirAl": 23,
+              "ampacitySoilAl": 29,
+              "outerDiameter3Core": 11.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 4,
+              "dcResistanceCu20": 4.61,
+              "dcResistanceAl20": 7.41,
+              "ampacityAirCu": 38,
+              "ampacitySoilCu": 50,
+              "ampacityAirAl": 29,
+              "ampacitySoilAl": 41,
+              "outerDiameter3Core": 12.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 6,
+              "dcResistanceCu20": 3.08,
+              "dcResistanceAl20": 4.61,
+              "ampacityAirCu": 49,
+              "ampacitySoilCu": 59,
+              "ampacityAirAl": 38,
+              "ampacitySoilAl": 47,
+              "outerDiameter3Core": 13.8,
+              "inductance": null
+            },
+            {
+              "nominalSection": 10,
+              "dcResistanceCu20": 1.83,
+              "dcResistanceAl20": 3.08,
+              "ampacityAirCu": 68,
+              "ampacitySoilCu": 81,
+              "ampacityAirAl": 54,
+              "ampacitySoilAl": 65,
+              "outerDiameter3Core": 17.0,
+              "inductance": null
+            },
+            {
+              "nominalSection": 16,
+              "dcResistanceCu20": 1.15,
+              "dcResistanceAl20": 1.91,
+              "ampacityAirCu": 90,
+              "ampacitySoilCu": 104,
+              "ampacityAirAl": 70,
+              "ampacitySoilAl": 81,
+              "outerDiameter3Core": 19.5,
+              "inductance": null
+            },
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 117,
+              "ampacitySoilCu": 131,
+              "ampacityAirAl": 95,
+              "ampacitySoilAl": 104,
+              "outerDiameter3Core": 23.8,
+              "inductance": 0.34
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 144,
+              "ampacitySoilCu": 158,
+              "ampacityAirAl": 113,
+              "ampacitySoilAl": 122,
+              "outerDiameter3Core": 26.5,
+              "inductance": 0.33
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 171,
+              "ampacitySoilCu": 189,
+              "ampacityAirAl": 135,
+              "ampacitySoilAl": 144,
+              "outerDiameter3Core": 29.8,
+              "inductance": 0.32
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 225,
+              "ampacitySoilCu": 225,
+              "ampacityAirAl": 171,
+              "ampacitySoilAl": 180,
+              "outerDiameter3Core": 32.2,
+              "inductance": 0.31
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 270,
+              "ampacitySoilCu": 257,
+              "ampacityAirAl": 216,
+              "ampacitySoilAl": 207,
+              "outerDiameter3Core": 36.5,
+              "inductance": 0.3
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 315,
+              "ampacitySoilCu": 297,
+              "ampacityAirAl": 261,
+              "ampacitySoilAl": 234,
+              "outerDiameter3Core": 40.5,
+              "inductance": 0.29
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 360,
+              "ampacitySoilCu": 338,
+              "ampacityAirAl": 297,
+              "ampacitySoilAl": 270,
+              "outerDiameter3Core": 44.8,
+              "inductance": 0.28
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 414,
+              "ampacitySoilCu": 378,
+              "ampacityAirAl": 333,
+              "ampacitySoilAl": 306,
+              "outerDiameter3Core": 49.9,
+              "inductance": 0.27
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 495,
+              "ampacitySoilCu": 450,
+              "ampacityAirAl": 396,
+              "ampacitySoilAl": 360,
+              "outerDiameter3Core": 56.2,
+              "inductance": 0.26
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 540,
+              "ampacitySoilCu": 522,
+              "ampacityAirAl": 504,
+              "ampacitySoilAl": 459,
+              "outerDiameter3Core": 62.2,
+              "inductance": 0.25
+            }
+          ]
+        },
+        {
+          "id": "ZRVV-0.6/1kV",
+          "name": "铜芯聚氯乙烯绝缘聚氯乙烯护套阻燃电力电缆",
+          "standard": "GB/T 19666-2019, JB/T 8734.2-2016",
+          "voltageRating": "0.6/1kV",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "阻燃(C类)",
+          "coreOptions": [
+            "1芯",
+            "2芯",
+            "3芯",
+            "4芯",
+            "4+1芯",
+            "5芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 4.0,
+              "dcResistanceCu20": 4.3,
+              "ampacityAirCu": 42.0,
+              "ampacitySoilCu": 30.0,
+              "outerDiameter3Core": 13.7,
+              "inductance": 0.1
+            },
+            {
+              "nominalSection": 6.0,
+              "dcResistanceCu20": 2.8667,
+              "ampacityAirCu": 52.0,
+              "ampacitySoilCu": 37.0,
+              "outerDiameter3Core": 14.8,
+              "inductance": 0.1
+            },
+            {
+              "nominalSection": 10.0,
+              "dcResistanceCu20": 1.7544,
+              "ampacityAirCu": 69.0,
+              "ampacitySoilCu": 52.0,
+              "outerDiameter3Core": 15.6,
+              "inductance": 0.094
+            },
+            {
+              "nominalSection": 16.0,
+              "dcResistanceCu20": 1.0965,
+              "ampacityAirCu": 88.0,
+              "ampacitySoilCu": 65.0,
+              "outerDiameter3Core": 18.7,
+              "inductance": 0.087
+            },
+            {
+              "nominalSection": 25.0,
+              "dcResistanceCu20": 0.7018,
+              "ampacityAirCu": 115.0,
+              "ampacitySoilCu": 87.0,
+              "outerDiameter3Core": 22.2,
+              "inductance": 0.082
+            },
+            {
+              "nominalSection": 35.0,
+              "dcResistanceCu20": 0.5013,
+              "ampacityAirCu": 140.0,
+              "ampacitySoilCu": 105.0,
+              "outerDiameter3Core": 24.5,
+              "inductance": 0.08
+            },
+            {
+              "nominalSection": 50.0,
+              "dcResistanceCu20": 0.3509,
+              "ampacityAirCu": 170.0,
+              "ampacitySoilCu": 130.0,
+              "outerDiameter3Core": 26.5,
+              "inductance": 0.079
+            },
+            {
+              "nominalSection": 70.0,
+              "dcResistanceCu20": 0.2506,
+              "ampacityAirCu": 210.0,
+              "ampacitySoilCu": 160.0,
+              "outerDiameter3Core": 28.7,
+              "inductance": 0.078
+            },
+            {
+              "nominalSection": 95.0,
+              "dcResistanceCu20": 0.1847,
+              "ampacityAirCu": 250.0,
+              "ampacitySoilCu": 195.0,
+              "outerDiameter3Core": 33.6,
+              "inductance": 0.079
+            },
+            {
+              "nominalSection": 120.0,
+              "dcResistanceCu20": 0.1462,
+              "ampacityAirCu": 285.0,
+              "ampacitySoilCu": 230.0,
+              "outerDiameter3Core": 37.0,
+              "inductance": 0.076
+            },
+            {
+              "nominalSection": 150.0,
+              "dcResistanceCu20": 0.117,
+              "ampacityAirCu": 320.0,
+              "ampacitySoilCu": 265.0,
+              "outerDiameter3Core": 41.8,
+              "inductance": 0.076
+            },
+            {
+              "nominalSection": 185.0,
+              "dcResistanceCu20": 0.0948,
+              "ampacityAirCu": 355.0,
+              "ampacitySoilCu": 300.0,
+              "outerDiameter3Core": 45.8,
+              "inductance": 0.076
+            },
+            {
+              "nominalSection": 240.0,
+              "dcResistanceCu20": 0.0731,
+              "ampacityAirCu": 415.0,
+              "ampacitySoilCu": 355.0,
+              "outerDiameter3Core": 51.7,
+              "inductance": 0.075
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medium_voltage_cable",
+      "type": "mv_cable",
+      "name": "中压电缆 (8.7/15kV)",
+      "description": "适用于额定电压8.7/15kV的中压配电系统，最高电压Um=17.5kV，包括单芯和三芯交联聚乙烯绝缘电力电缆",
+      "models": [
+        {
+          "id": "YJV-8.7/15kV-1C",
+          "name": "铜芯交联聚乙烯绝缘聚氯乙烯护套电力电缆(单芯)",
+          "standard": "GB/T 12706.2-2020",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "coreOptions": [
+            "1芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 194,
+              "ampacitySoilCu": 160,
+              "ampacityAirAl": 148,
+              "ampacitySoilAl": 125,
+              "inductance": 0.45,
+              "capacitance": 0.15,
+              "outerDiameter": 22.6
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 234,
+              "ampacitySoilCu": 190,
+              "ampacityAirAl": 182,
+              "ampacitySoilAl": 150,
+              "inductance": 0.43,
+              "capacitance": 0.16,
+              "outerDiameter": 23.8
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 279,
+              "ampacitySoilCu": 230,
+              "ampacityAirAl": 217,
+              "ampacitySoilAl": 175,
+              "inductance": 0.41,
+              "capacitance": 0.17,
+              "outerDiameter": 24.9
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 353,
+              "ampacitySoilCu": 280,
+              "ampacityAirAl": 274,
+              "ampacitySoilAl": 215,
+              "inductance": 0.39,
+              "capacitance": 0.18,
+              "outerDiameter": 26.6
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 433,
+              "ampacitySoilCu": 335,
+              "ampacityAirAl": 336,
+              "ampacitySoilAl": 260,
+              "inductance": 0.37,
+              "capacitance": 0.19,
+              "outerDiameter": 28.5
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 502,
+              "ampacitySoilCu": 385,
+              "ampacityAirAl": 388,
+              "ampacitySoilAl": 295,
+              "inductance": 0.355,
+              "capacitance": 0.2,
+              "outerDiameter": 29.8
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 570,
+              "ampacitySoilCu": 430,
+              "ampacityAirAl": 439,
+              "ampacitySoilAl": 335,
+              "inductance": 0.34,
+              "capacitance": 0.21,
+              "outerDiameter": 31.5
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 650,
+              "ampacitySoilCu": 490,
+              "ampacityAirAl": 507,
+              "ampacitySoilAl": 380,
+              "inductance": 0.325,
+              "capacitance": 0.22,
+              "outerDiameter": 33.2
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 770,
+              "ampacitySoilCu": 565,
+              "ampacityAirAl": 599,
+              "ampacitySoilAl": 440,
+              "inductance": 0.31,
+              "capacitance": 0.23,
+              "outerDiameter": 35.9
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 889,
+              "ampacitySoilCu": 640,
+              "ampacityAirAl": 695,
+              "ampacitySoilAl": 500,
+              "inductance": 0.295,
+              "capacitance": 0.24,
+              "outerDiameter": 38.4
+            },
+            {
+              "nominalSection": 400,
+              "dcResistanceCu20": 0.047,
+              "dcResistanceAl20": 0.0778,
+              "ampacityAirCu": 1037,
+              "ampacitySoilCu": 735,
+              "ampacityAirAl": 809,
+              "ampacitySoilAl": 575,
+              "inductance": 0.28,
+              "capacitance": 0.25,
+              "outerDiameter": 41.3
+            },
+            {
+              "nominalSection": 500,
+              "dcResistanceCu20": 0.0366,
+              "dcResistanceAl20": 0.0605,
+              "ampacityAirCu": 1197,
+              "ampacitySoilCu": 835,
+              "ampacityAirAl": 941,
+              "ampacitySoilAl": 660,
+              "inductance": null,
+              "capacitance": null,
+              "outerDiameter": 44.9
+            }
+          ]
+        },
+        {
+          "id": "YJV-8.7/15kV-3C",
+          "name": "铜芯交联聚乙烯绝缘聚氯乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 137,
+              "ampacitySoilCu": 135,
+              "ampacityAirAl": 109,
+              "ampacitySoilAl": 105,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 45.0
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 171,
+              "ampacitySoilCu": 160,
+              "ampacityAirAl": 131,
+              "ampacitySoilAl": 125,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 47.8
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 200,
+              "ampacitySoilCu": 190,
+              "ampacityAirAl": 154,
+              "ampacitySoilAl": 150,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 50.3
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 251,
+              "ampacitySoilCu": 235,
+              "ampacityAirAl": 194,
+              "ampacitySoilAl": 185,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 54.2
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 302,
+              "ampacitySoilCu": 285,
+              "ampacityAirAl": 234,
+              "ampacitySoilAl": 220,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 57.9
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 348,
+              "ampacitySoilCu": 320,
+              "ampacityAirAl": 268,
+              "ampacitySoilAl": 250,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 60.9
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 399,
+              "ampacitySoilCu": 365,
+              "ampacityAirAl": 308,
+              "ampacitySoilAl": 280,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 64.3
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 450,
+              "ampacitySoilCu": 410,
+              "ampacityAirAl": 353,
+              "ampacitySoilAl": 320,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 68.4
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 530,
+              "ampacitySoilCu": 475,
+              "ampacityAirAl": 416,
+              "ampacitySoilAl": 370,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 74.1
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 604,
+              "ampacitySoilCu": 535,
+              "ampacityAirAl": 473,
+              "ampacitySoilAl": 420,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 79.3
+            }
+          ]
+        },
+        {
+          "id": "YJV22-8.7/15kV-3C",
+          "name": "铜芯交联聚乙烯绝缘钢带铠装聚氯乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)+钢带铠装",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "notes": "钢带铠装，载流量略低于非铠装YJV，外径稍大",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 130,
+              "ampacitySoilCu": 128,
+              "ampacityAirAl": 103,
+              "ampacitySoilAl": 100,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 48.5
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 162,
+              "ampacitySoilCu": 152,
+              "ampacityAirAl": 124,
+              "ampacitySoilAl": 119,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 51.3
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 190,
+              "ampacitySoilCu": 181,
+              "ampacityAirAl": 146,
+              "ampacitySoilAl": 143,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 54.0
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 238,
+              "ampacitySoilCu": 223,
+              "ampacityAirAl": 184,
+              "ampacitySoilAl": 176,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 58.0
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 287,
+              "ampacitySoilCu": 271,
+              "ampacityAirAl": 222,
+              "ampacitySoilAl": 209,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 62.0
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 331,
+              "ampacitySoilCu": 304,
+              "ampacityAirAl": 255,
+              "ampacitySoilAl": 238,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 65.2
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 379,
+              "ampacitySoilCu": 347,
+              "ampacityAirAl": 293,
+              "ampacitySoilAl": 266,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 68.8
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 428,
+              "ampacitySoilCu": 390,
+              "ampacityAirAl": 335,
+              "ampacitySoilAl": 304,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 73.2
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 504,
+              "ampacitySoilCu": 451,
+              "ampacityAirAl": 395,
+              "ampacitySoilAl": 352,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 79.3
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 574,
+              "ampacitySoilCu": 508,
+              "ampacityAirAl": 449,
+              "ampacitySoilAl": 399,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 84.8
+            }
+          ]
+        },
+        {
+          "id": "YJLV-8.7/15kV-3C",
+          "name": "铝芯交联聚乙烯绝缘聚氯乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铝(Al)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "notes": "铝芯导体，重量轻、价格低，载流量约为铜芯的75-80%",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 137,
+              "ampacitySoilCu": 135,
+              "ampacityAirAl": 109,
+              "ampacitySoilAl": 105,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 45.0
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 171,
+              "ampacitySoilCu": 160,
+              "ampacityAirAl": 131,
+              "ampacitySoilAl": 125,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 47.8
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 200,
+              "ampacitySoilCu": 190,
+              "ampacityAirAl": 154,
+              "ampacitySoilAl": 150,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 50.3
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 251,
+              "ampacitySoilCu": 235,
+              "ampacityAirAl": 194,
+              "ampacitySoilAl": 185,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 54.2
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 302,
+              "ampacitySoilCu": 285,
+              "ampacityAirAl": 234,
+              "ampacitySoilAl": 220,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 57.9
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 348,
+              "ampacitySoilCu": 320,
+              "ampacityAirAl": 268,
+              "ampacitySoilAl": 250,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 60.9
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 399,
+              "ampacitySoilCu": 365,
+              "ampacityAirAl": 308,
+              "ampacitySoilAl": 280,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 64.3
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 450,
+              "ampacitySoilCu": 410,
+              "ampacityAirAl": 353,
+              "ampacitySoilAl": 320,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 68.4
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 530,
+              "ampacitySoilCu": 475,
+              "ampacityAirAl": 416,
+              "ampacitySoilAl": 370,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 74.1
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 604,
+              "ampacitySoilCu": 535,
+              "ampacityAirAl": 473,
+              "ampacitySoilAl": 420,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 79.3
+            }
+          ]
+        },
+        {
+          "id": "YJLV22-8.7/15kV-3C",
+          "name": "铝芯交联聚乙烯绝缘钢带铠装聚氯乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铝(Al)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "聚氯乙烯(PVC)+钢带铠装",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "无",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 130,
+              "ampacitySoilCu": 128,
+              "ampacityAirAl": 103,
+              "ampacitySoilAl": 100,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 48.5
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 162,
+              "ampacitySoilCu": 152,
+              "ampacityAirAl": 124,
+              "ampacitySoilAl": 119,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 51.3
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 190,
+              "ampacitySoilCu": 181,
+              "ampacityAirAl": 146,
+              "ampacitySoilAl": 143,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 54.0
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 238,
+              "ampacitySoilCu": 223,
+              "ampacityAirAl": 184,
+              "ampacitySoilAl": 176,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 58.0
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 287,
+              "ampacitySoilCu": 271,
+              "ampacityAirAl": 222,
+              "ampacitySoilAl": 209,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 62.0
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 331,
+              "ampacitySoilCu": 304,
+              "ampacityAirAl": 255,
+              "ampacitySoilAl": 238,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 65.2
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 379,
+              "ampacitySoilCu": 347,
+              "ampacityAirAl": 293,
+              "ampacitySoilAl": 266,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 68.8
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 428,
+              "ampacitySoilCu": 390,
+              "ampacityAirAl": 335,
+              "ampacitySoilAl": 304,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 73.2
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 504,
+              "ampacitySoilCu": 451,
+              "ampacityAirAl": 395,
+              "ampacitySoilAl": 352,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 79.3
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 574,
+              "ampacitySoilCu": 508,
+              "ampacityAirAl": 449,
+              "ampacitySoilAl": 399,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 84.8
+            }
+          ]
+        },
+        {
+          "id": "NH-YJV-8.7/15kV-3C",
+          "name": "铜芯耐火交联聚乙烯绝缘聚氯乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020, GB/T 19666-2019",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)+耐火层",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "NH(耐火)",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 123,
+              "ampacitySoilCu": 122,
+              "ampacityAirAl": 98,
+              "ampacitySoilAl": 95,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 46.5
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 154,
+              "ampacitySoilCu": 144,
+              "ampacityAirAl": 118,
+              "ampacitySoilAl": 113,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 49.3
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 180,
+              "ampacitySoilCu": 171,
+              "ampacityAirAl": 139,
+              "ampacitySoilAl": 135,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 52.0
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 226,
+              "ampacitySoilCu": 212,
+              "ampacityAirAl": 175,
+              "ampacitySoilAl": 167,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 55.8
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 272,
+              "ampacitySoilCu": 257,
+              "ampacityAirAl": 211,
+              "ampacitySoilAl": 198,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 59.7
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 313,
+              "ampacitySoilCu": 288,
+              "ampacityAirAl": 241,
+              "ampacitySoilAl": 225,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 62.8
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 359,
+              "ampacitySoilCu": 329,
+              "ampacityAirAl": 277,
+              "ampacitySoilAl": 252,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 66.3
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 405,
+              "ampacitySoilCu": 369,
+              "ampacityAirAl": 318,
+              "ampacitySoilAl": 288,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 70.5
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 477,
+              "ampacitySoilCu": 428,
+              "ampacityAirAl": 374,
+              "ampacitySoilAl": 333,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 76.4
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 544,
+              "ampacitySoilCu": 482,
+              "ampacityAirAl": 426,
+              "ampacitySoilAl": 378,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 81.7
+            }
+          ]
+        },
+        {
+          "id": "WDZ-YJY-8.7/15kV-3C",
+          "name": "铜芯低烟无卤阻燃交联聚乙烯绝缘聚乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020, GB/T 19666-2019",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)",
+          "sheathMaterial": "低烟无卤阻燃聚烯烃(LSZH)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "WDZ(低烟无卤阻燃)",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 137,
+              "ampacitySoilCu": 135,
+              "ampacityAirAl": 109,
+              "ampacitySoilAl": 105,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 45.0
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 171,
+              "ampacitySoilCu": 160,
+              "ampacityAirAl": 131,
+              "ampacitySoilAl": 125,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 47.8
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 200,
+              "ampacitySoilCu": 190,
+              "ampacityAirAl": 154,
+              "ampacitySoilAl": 150,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 50.3
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 251,
+              "ampacitySoilCu": 235,
+              "ampacityAirAl": 194,
+              "ampacitySoilAl": 185,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 54.2
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 302,
+              "ampacitySoilCu": 285,
+              "ampacityAirAl": 234,
+              "ampacitySoilAl": 220,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 57.9
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 348,
+              "ampacitySoilCu": 320,
+              "ampacityAirAl": 268,
+              "ampacitySoilAl": 250,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 60.9
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 399,
+              "ampacitySoilCu": 365,
+              "ampacityAirAl": 308,
+              "ampacitySoilAl": 280,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 64.3
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 450,
+              "ampacitySoilCu": 410,
+              "ampacityAirAl": 353,
+              "ampacitySoilAl": 320,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 68.4
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 530,
+              "ampacitySoilCu": 475,
+              "ampacityAirAl": 416,
+              "ampacitySoilAl": 370,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 74.1
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 604,
+              "ampacitySoilCu": 535,
+              "ampacityAirAl": 473,
+              "ampacitySoilAl": 420,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 79.3
+            }
+          ]
+        },
+        {
+          "id": "WDZN-YJY-8.7/15kV-3C",
+          "name": "铜芯低烟无卤阻燃耐火交联聚乙烯绝缘聚乙烯护套电力电缆(三芯)",
+          "standard": "GB/T 12706.2-2020, GB/T 19666-2019",
+          "voltageRating": "8.7/15kV (Um=17.5kV)",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "交联聚乙烯(XLPE)+耐火层",
+          "sheathMaterial": "低烟无卤阻燃聚烯烃(LSZH)",
+          "maxOperatingTemp": "90℃",
+          "fireRating": "WDZN(低烟无卤阻燃耐火)",
+          "coreOptions": [
+            "3芯"
+          ],
+          "sections": [
+            {
+              "nominalSection": 25,
+              "dcResistanceCu20": 0.727,
+              "dcResistanceAl20": 1.2,
+              "ampacityAirCu": 123,
+              "ampacitySoilCu": 122,
+              "ampacityAirAl": 98,
+              "ampacitySoilAl": 95,
+              "inductance": 0.395,
+              "capacitance": 0.18,
+              "outerDiameter": 46.5
+            },
+            {
+              "nominalSection": 35,
+              "dcResistanceCu20": 0.524,
+              "dcResistanceAl20": 0.868,
+              "ampacityAirCu": 154,
+              "ampacitySoilCu": 144,
+              "ampacityAirAl": 118,
+              "ampacitySoilAl": 113,
+              "inductance": 0.38,
+              "capacitance": 0.19,
+              "outerDiameter": 49.3
+            },
+            {
+              "nominalSection": 50,
+              "dcResistanceCu20": 0.387,
+              "dcResistanceAl20": 0.641,
+              "ampacityAirCu": 180,
+              "ampacitySoilCu": 171,
+              "ampacityAirAl": 139,
+              "ampacitySoilAl": 135,
+              "inductance": 0.36,
+              "capacitance": 0.2,
+              "outerDiameter": 52.0
+            },
+            {
+              "nominalSection": 70,
+              "dcResistanceCu20": 0.268,
+              "dcResistanceAl20": 0.443,
+              "ampacityAirCu": 226,
+              "ampacitySoilCu": 212,
+              "ampacityAirAl": 175,
+              "ampacitySoilAl": 167,
+              "inductance": 0.345,
+              "capacitance": 0.21,
+              "outerDiameter": 55.8
+            },
+            {
+              "nominalSection": 95,
+              "dcResistanceCu20": 0.193,
+              "dcResistanceAl20": 0.32,
+              "ampacityAirCu": 272,
+              "ampacitySoilCu": 257,
+              "ampacityAirAl": 211,
+              "ampacitySoilAl": 198,
+              "inductance": 0.329,
+              "capacitance": 0.22,
+              "outerDiameter": 59.7
+            },
+            {
+              "nominalSection": 120,
+              "dcResistanceCu20": 0.153,
+              "dcResistanceAl20": 0.253,
+              "ampacityAirCu": 313,
+              "ampacitySoilCu": 288,
+              "ampacityAirAl": 241,
+              "ampacitySoilAl": 225,
+              "inductance": 0.318,
+              "capacitance": 0.23,
+              "outerDiameter": 62.8
+            },
+            {
+              "nominalSection": 150,
+              "dcResistanceCu20": 0.124,
+              "dcResistanceAl20": 0.206,
+              "ampacityAirCu": 359,
+              "ampacitySoilCu": 329,
+              "ampacityAirAl": 277,
+              "ampacitySoilAl": 252,
+              "inductance": 0.308,
+              "capacitance": 0.24,
+              "outerDiameter": 66.3
+            },
+            {
+              "nominalSection": 185,
+              "dcResistanceCu20": 0.0991,
+              "dcResistanceAl20": 0.164,
+              "ampacityAirCu": 405,
+              "ampacitySoilCu": 369,
+              "ampacityAirAl": 318,
+              "ampacitySoilAl": 288,
+              "inductance": 0.295,
+              "capacitance": 0.25,
+              "outerDiameter": 70.5
+            },
+            {
+              "nominalSection": 240,
+              "dcResistanceCu20": 0.0754,
+              "dcResistanceAl20": 0.125,
+              "ampacityAirCu": 477,
+              "ampacitySoilCu": 428,
+              "ampacityAirAl": 374,
+              "ampacitySoilAl": 333,
+              "inductance": 0.285,
+              "capacitance": 0.26,
+              "outerDiameter": 76.4
+            },
+            {
+              "nominalSection": 300,
+              "dcResistanceCu20": 0.0601,
+              "dcResistanceAl20": 0.1,
+              "ampacityAirCu": 544,
+              "ampacitySoilCu": 482,
+              "ampacityAirAl": 426,
+              "ampacitySoilAl": 378,
+              "inductance": 0.275,
+              "capacitance": 0.27,
+              "outerDiameter": 81.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control_cable",
+      "type": "control_cable",
+      "name": "控制电缆",
+      "description": "适用于工民建工程中电气控制、信号传输、保护测量等回路的控制电缆",
+      "models": [
+        {
+          "id": "KVV",
+          "name": "铜芯聚氯乙烯绝缘聚氯乙烯护套控制电缆",
+          "standard": "GB/T 9330-2020",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "无",
+          "coreOptions": [
+            "2芯",
+            "3芯",
+            "4芯",
+            "5芯",
+            "6芯",
+            "7芯",
+            "8芯",
+            "10芯",
+            "12芯",
+            "14芯",
+            "16芯",
+            "19芯",
+            "24芯",
+            "27芯",
+            "30芯",
+            "37芯",
+            "44芯",
+            "48芯",
+            "52芯",
+            "61芯"
+          ],
+          "sectionOptions": [
+            0.75,
+            1.0,
+            1.5,
+            2.5,
+            4,
+            6,
+            10
+          ],
+          "notes": "常用芯数2~61芯，常用截面0.75~10mm²"
+        },
+        {
+          "id": "KVVP",
+          "name": "铜芯聚氯乙烯绝缘聚氯乙烯护套编织屏蔽控制电缆",
+          "standard": "GB/T 9330-2020",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)",
+          "sheathMaterial": "聚氯乙烯(PVC)+铜丝编织屏蔽",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "无",
+          "notes": "带铜丝编织屏蔽，抗电磁干扰",
+          "coreOptions": [
+            "2芯",
+            "3芯",
+            "4芯",
+            "5芯",
+            "6芯",
+            "7芯",
+            "8芯",
+            "10芯",
+            "12芯",
+            "14芯",
+            "16芯",
+            "19芯",
+            "24芯",
+            "27芯",
+            "30芯",
+            "37芯"
+          ],
+          "sectionOptions": [
+            0.75,
+            1.0,
+            1.5,
+            2.5,
+            4,
+            6
+          ]
+        },
+        {
+          "id": "KVV22",
+          "name": "铜芯聚氯乙烯绝缘钢带铠装聚氯乙烯护套控制电缆",
+          "standard": "GB/T 9330-2020",
+          "voltageRating": "450/750V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚氯乙烯(PVC)",
+          "sheathMaterial": "聚氯乙烯(PVC)+钢带铠装",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "无",
+          "coreOptions": [
+            "4芯",
+            "5芯",
+            "6芯",
+            "7芯",
+            "8芯",
+            "10芯",
+            "12芯",
+            "14芯",
+            "16芯",
+            "19芯",
+            "24芯",
+            "27芯",
+            "30芯",
+            "37芯"
+          ],
+          "sectionOptions": [
+            1.0,
+            1.5,
+            2.5,
+            4,
+            6,
+            10
+          ]
+        },
+        {
+          "id": "DJYPVP",
+          "name": "铜芯聚乙烯绝缘聚氯乙烯护套铜丝编织分屏蔽+总屏蔽计算机电缆",
+          "standard": "GB/T 9330-2020, TICW 06-2009",
+          "voltageRating": "300/500V",
+          "conductorMaterial": "铜(Cu)",
+          "insulationMaterial": "聚乙烯(PE)",
+          "sheathMaterial": "聚氯乙烯(PVC)",
+          "maxOperatingTemp": "70℃",
+          "fireRating": "无",
+          "notes": "分屏蔽+总屏蔽，适用于计算机及仪器仪表信号传输，抗干扰能力强",
+          "coreOptions": [
+            "2芯",
+            "3芯",
+            "4芯",
+            "5芯",
+            "6芯",
+            "7芯",
+            "8芯",
+            "10芯",
+            "12芯",
+            "14芯",
+            "16芯",
+            "19芯",
+            "24芯"
+          ],
+          "sectionOptions": [
+            0.5,
+            0.75,
+            1.0,
+            1.5,
+            2.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire_rating",
+      "type": "fire_rating",
+      "name": "防火等级说明",
+      "description": "电线电缆阻燃、耐火、低烟无卤等防火等级的技术说明及选用指南",
+      "ratings": [
+        {
+          "code": "ZA",
+          "name": "阻燃A类",
+          "standard": "GB/T 19666-2019",
+          "description": "阻燃A类，按GB/T 18380.3标准试验，炭化高度不超过2.5m，阻燃性能最优",
+          "application": "适用于对防火要求极高的场所，如高层建筑、大型商场、医院、地铁等"
+        },
+        {
+          "code": "ZB",
+          "name": "阻燃B类",
+          "standard": "GB/T 19666-2019",
+          "description": "阻燃B类，按GB/T 18380.3标准试验，炭化高度不超过3.5m，阻燃性能中等",
+          "application": "适用于对防火要求较高的场所"
+        },
+        {
+          "code": "ZC",
+          "name": "阻燃C类",
+          "standard": "GB/T 19666-2019",
+          "description": "阻燃C类，按GB/T 18380.3标准试验，炭化高度不超过4.5m，阻燃性能一般",
+          "application": "适用于普通民用建筑及一般工业场所"
+        },
+        {
+          "code": "NH",
+          "name": "耐火",
+          "standard": "GB/T 19666-2019, GB/T 19216-2008",
+          "description": "耐火型，在750~950℃火焰燃烧条件下仍能保持线路完整性运行90min以上",
+          "application": "适用于消防设备、应急照明、火灾报警系统、疏散指示等要求在火灾时持续供电的回路"
+        },
+        {
+          "code": "WDZ",
+          "name": "低烟无卤阻燃",
+          "standard": "GB/T 19666-2019",
+          "description": "低烟无卤阻燃型，燃烧时发烟量低（透光率≥60%），不产生卤素气体（pH≥4.3，电导率≤10μS/mm），阻燃性能达到ZC/ZB/ZA级",
+          "application": "适用于人员密集场所、重要公共建筑、地铁、隧道等对生命安全和环境保护要求较高的场所"
+        },
+        {
+          "code": "WDZN",
+          "name": "低烟无卤阻燃耐火",
+          "standard": "GB/T 19666-2019",
+          "description": "低烟无卤阻燃耐火型，兼有WDZ低烟无卤阻燃特性和NH耐火特性，在火焰条件下保持线路完整性的同时，燃烧产物低烟、无卤、无毒",
+          "application": "适用于既要求阻燃耐火又要求低烟无卤的高安全等级场所，如超高层建筑、大型地下设施等"
+        },
+        {
+          "code": "ZR",
+          "name": "阻燃（普通）",
+          "standard": "GB/T 19666-2019",
+          "description": "通用阻燃代号，通常与ZC等效，具体阻燃级别需查看产品标识（ZA/ZB/ZC）",
+          "application": "广泛应用于各类建筑中的阻燃要求场所"
+        }
+      ],
+      "correctionFactors": {
+        "temperature": [
+          {
+            "temp": 20,
+            "pvc70": 1.12,
+            "xlpe90": 1.08
+          },
+          {
+            "temp": 25,
+            "pvc70": 1.06,
+            "xlpe90": 1.04
+          },
+          {
+            "temp": 30,
+            "pvc70": 1.0,
+            "xlpe90": 1.0
+          },
+          {
+            "temp": 35,
+            "pvc70": 0.93,
+            "xlpe90": 0.96
+          },
+          {
+            "temp": 40,
+            "pvc70": 0.86,
+            "xlpe90": 0.91
+          },
+          {
+            "temp": 45,
+            "pvc70": 0.78,
+            "xlpe90": 0.87
+          },
+          {
+            "temp": 50,
+            "pvc70": 0.71,
+            "xlpe90": 0.82
+          }
+        ],
+        "soilThermalResistivity": [
+          {
+            "rho": 0.8,
+            "factor": 1.06
+          },
+          {
+            "rho": 1.0,
+            "factor": 1.0
+          },
+          {
+            "rho": 1.2,
+            "factor": 0.95
+          },
+          {
+            "rho": 1.5,
+            "factor": 0.88
+          },
+          {
+            "rho": 2.0,
+            "factor": 0.8
+          },
+          {
+            "rho": 2.5,
+            "factor": 0.73
+          }
+        ],
+        "multipleCables": [
+          {
+            "count": 1,
+            "s1d": 1.0,
+            "s2d": 1.0,
+            "s3d": 1.0
+          },
+          {
+            "count": 2,
+            "s1d": 0.8,
+            "s2d": 0.9,
+            "s3d": 0.95
+          },
+          {
+            "count": 3,
+            "s1d": 0.7,
+            "s2d": 0.85,
+            "s3d": 0.92
+          },
+          {
+            "count": 4,
+            "s1d": 0.65,
+            "s2d": 0.8,
+            "s3d": 0.88
+          },
+          {
+            "count": 5,
+            "s1d": 0.6,
+            "s2d": 0.78,
+            "s3d": 0.86
+          },
+          {
+            "count": 6,
+            "s1d": 0.57,
+            "s2d": 0.75,
+            "s3d": 0.84
+          }
+        ],
+        "note": "s=电缆净距, d=电缆外径"
+      }
+    }
+  ],
+  "impedanceReference": {
+    "note": "60℃时导体电阻 = 20℃电阻 × 1.161 (铜) / 1.145 (铝)",
+    "voltageDropFormula": "ΔU% = √3 × I × (Rcosφ + Xsinφ) × L / Un × 100%"
+  }
+}

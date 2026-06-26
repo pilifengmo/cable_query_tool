@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电线电缆阻抗截面查询工具 v2.1</title>
+<style>
+/* ============================================================
+   Design System: 工业铜芯 · Engineering Copper Core
+   ============================================================ */
+:root {
+  --bg-body: #f0f4f8;
+  --surface: #ffffff;
+  --header-bg: #0b1923;
+  --header-secondary: #142433;
+  --accent: #c87a2e;
+  --accent-light: #dda15e;
+  --accent-dark: #a05c1e;
+  --accent-glow: rgba(200, 122, 46, 0.12);
+  --accent-subtle: #fef7ed;
+  --text: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --table-header: #1e293b;
+  --table-stripe: #f8fafc;
+  --table-hover: #fef7ed;
+  --success: #059669;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.07);
+  --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--font-sans);background:var(--bg-body);color:var(--text);line-height:1.6;min-height:100vh}
+.topbar{background:var(--header-bg);position:sticky;top:0;z-index:100;border-bottom:2px solid var(--accent)}
+.topbar-inner{max-width:1440px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar-icon{font-size:1.4rem;flex-shrink:0;line-height:1;display:flex}
+.topbar h1{font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-version{font-size:0.7rem;color:var(--accent-light);background:rgba(200,122,46,0.15);padding:2px 8px;border-radius:4px;font-weight:600;letter-spacing:0.3px;flex-shrink:0}
+.mode-switcher{display:flex;gap:4px;background:rgba(255,255,255,0.06);border-radius:8px;padding:3px;flex-shrink:0}
+.mode-btn{padding:7px 18px;border:none;background:transparent;color:rgba(255,255,255,0.6);border-radius:6px;font-size:0.82rem;font-weight:600;cursor:pointer;transition:var(--transition);display:flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:0.2px}
+.mode-btn:hover{color:rgba(255,255,255,0.85)}
+.mode-btn.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(200,122,46,0.3)}
+.mode-btn svg{width:16px;height:16px;flex-shrink:0}
+.container{max-width:1440px;margin:0 auto;padding:20px 24px 32px}
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px;transition:box-shadow var(--transition)}
+.card:hover{box-shadow:var(--shadow-md)}
+.card-header{border-bottom:1px solid var(--border-light);padding:14px 20px}
+.card-title-row{display:flex;align-items:center;gap:8px;font-size:0.95rem;font-weight:700;color:var(--text)}
+.card-icon{font-size:1rem;flex-shrink:0;line-height:1}
+.badge{font-size:0.7rem;background:var(--accent);color:#fff;padding:2px 10px;border-radius:10px;font-weight:600;margin-left:auto;flex-shrink:0}
+.mode-badge{font-size:0.68rem;background:var(--accent-subtle);color:var(--accent-dark);padding:2px 10px;border-radius:10px;font-weight:600;border:1px solid rgba(200,122,46,0.2);margin-left:auto;flex-shrink:0}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;padding:16px 20px}
+.filter-group{display:flex;flex-direction:column;gap:3px}
+.filter-group label{font-size:0.72rem;font-weight:600;color:var(--text-secondary);letter-spacing:0.3px;text-transform:uppercase}
+.filter-group select,.filter-group input{padding:7px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.85rem;background:var(--surface);color:var(--text);transition:all var(--transition);outline:none;font-family:var(--font-sans);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:28px}
+.filter-group select:focus,.filter-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.filter-group select:disabled{background:#f0f0f0;color:#999;cursor:not-allowed}
+.filter-actions{display:flex;gap:8px;align-items:flex-end;padding-bottom:1px}
+.filter-actions button{flex:1;min-width:0}
+.btn{padding:7px 16px;border:none;border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:var(--font-sans);display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);box-shadow:0 2px 8px rgba(200,122,46,0.3)}
+.btn-secondary{background:#e2e8f0;color:var(--text-secondary)}
+.btn-secondary:hover{background:#cbd5e1;color:var(--text)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#047857;box-shadow:0 2px 8px rgba(5,150,105,0.3)}
+.summary-bar{display:flex;flex-wrap:wrap;gap:12px;padding:12px 20px 0;font-size:0.8rem;color:var(--text-secondary)}
+.summary-bar span{display:flex;align-items:center;gap:4px}
+.summary-bar strong{color:var(--text);font-weight:700}
+.table-wrap{overflow-x:auto;margin:8px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:0.82rem}
+thead th{background:var(--table-header);color:#f1f5f9;padding:9px 10px;text-align:center;font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:2;border-bottom:2px solid var(--accent);font-size:0.78rem;letter-spacing:0.2px}
+thead th:first-child{border-radius:var(--radius-sm) 0 0 0}
+thead th:last-child{border-radius:0 var(--radius-sm) 0 0}
+tbody td{padding:7px 9px;text-align:center;border-bottom:1px solid var(--border-light);vertical-align:middle;transition:background var(--transition)}
+tbody tr:nth-child(even){background:var(--table-stripe)}
+tbody tr:hover td{background:var(--table-hover)}
+tbody tr td:first-child{font-weight:600;color:var(--accent-dark);text-align:left;padding-left:12px}
+tbody tr:last-child td:first-child{border-radius:0 0 0 var(--radius-sm)}
+tbody tr:last-child td:last-child{border-radius:0 0 var(--radius-sm) 0}
+.empty-state{text-align:center;padding:48px 20px;color:var(--text-muted);font-size:0.9rem}
+.empty-icon{font-size:2.5rem;display:block;margin-bottom:10px;opacity:0.5}
+.calc-body{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.calc-body{grid-template-columns:1fr}}
+.calc-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-btn-wrap{justify-content:flex-end;display:flex;align-items:flex-end}
+.calc-btn-wrap .btn{padding:7px 24px;flex:unset}
+.calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.calc-item{background:var(--table-stripe);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;text-align:center}
+.calc-item label{font-size:0.68rem;color:var(--text-muted);text-transform:uppercase;display:block;margin-bottom:3px;letter-spacing:0.3px;font-weight:600}
+.calc-item .value{font-size:1.05rem;font-weight:700;color:var(--text);font-family:var(--font-mono)}
+.calc-item .unit{font-size:0.7rem;color:var(--text-secondary);margin-left:2px}
+.calc-item.highlight{background:var(--accent);border-color:var(--accent)}
+.calc-item.highlight label{color:rgba(255,255,255,0.75)}
+.calc-item.highlight .value,.calc-item.highlight .highlight-value{color:#fff;font-size:1.05rem;font-weight:700;font-family:var(--font-mono)}
+.calc-item.highlight .unit{color:rgba(255,255,255,0.65)}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:16px 20px}
+.ref-panel{background:var(--table-stripe);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}
+.ref-panel h4{font-size:0.82rem;color:var(--accent-dark);margin-bottom:6px;font-weight:700;display:flex;align-items:center;gap:5px}
+.ref-panel table{font-size:0.76rem;width:100%}
+.ref-panel table th{background:var(--border-light);color:var(--text);padding:4px 7px;font-weight:600}
+.ref-panel table td{padding:3px 7px;border-bottom:1px solid var(--border-light);text-align:center}
+.ref-panel p{font-size:0.76rem;color:var(--text-secondary);margin:3px 0;line-height:1.5}
+.tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:0.68rem;font-weight:600;margin:1px}
+.tag-fire{background:#ef4444;color:#fff}
+.tag-fire-r{background:#dc2626;color:#fff}
+.tag-fire-n{background:var(--success);color:#fff}
+.tag-fire-w{background:#d97706;color:#fff}
+.footer{text-align:center;padding:16px 0 8px;color:var(--text-muted);font-size:0.75rem;border-top:1px solid var(--border);margin-top:4px;letter-spacing:0.2px}
+@media(max-width:900px){
+  .topbar-inner{padding:0 16px}
+  .container{padding:16px}
+  .filter-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));padding:12px 16px}
+  .calc-results{grid-template-columns:repeat(2,1fr)}
+  .ref-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .topbar-inner{flex-direction:column;height:auto;padding:10px 16px;gap:8px}
+  .topbar h1{font-size:1rem}
+  .mode-btn{padding:6px 12px;font-size:0.78rem}
+  .filter-grid{grid-template-columns:1fr 1fr;padding:10px 14px}
+  .calc-input-grid{grid-template-columns:1fr}
+  .calc-results{grid-template-columns:1fr 1fr}
+  .ref-grid{grid-template-columns:1fr}
+  .container{padding:12px}
+}
+@media(max-width:420px){
+  .filter-grid{grid-template-columns:1fr}
+  .calc-results{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .topbar{background:var(--header-bg)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;position:static}
+  .mode-btn.active{background:var(--accent)!important}
+  .no-print{display:none!important}
+  thead th{background:var(--table-header)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.hidden{display:none!important}
+/* ===================== Pagination ===================== */
+.pagination-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px 16px;border-top:1px solid var(--border-light);margin-top:8px}
+.pagination-info{font-size:0.8rem;color:var(--text-secondary)}
+.pagination-info strong{color:var(--text);font-weight:700}
+.pagination-controls{display:flex;align-items:center;gap:4px}
+.page-btn{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--surface);color:var(--text-secondary);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all var(--transition);font-family:var(--font-sans)}
+.page-btn:hover{background:var(--accent-subtle);border-color:var(--accent-light);color:var(--accent-dark)}
+.page-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 6px rgba(200,122,46,0.25)}
+.page-btn:disabled{opacity:0.35;cursor:not-allowed;background:var(--border-light);border-color:var(--border)}
+.page-btn:disabled:hover{background:var(--border-light);color:var(--text-muted)}
+.page-size-select{padding:4px 24px 4px 8px;border:1px solid var(--border);border-radius:var(--radius-xs);font-size:0.8rem;font-family:var(--font-sans);color:var(--text-secondary);background:var(--surface);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center;cursor:pointer;outline:none}
+.page-size-select:focus{border-color:var(--accent)}
+.jump-input{width:48px;padding:4px 6px;border:1px solid var(--border);border-radius:var(--radius-xs);font-size:0.8rem;font-family:var(--font-sans);text-align:center;outline:none}
+.jump-input:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp 0.35s ease both}
+.card:nth-child(2){animation-delay:0.04s}
+.card:nth-child(3){animation-delay:0.08s}
+.card:nth-child(4){animation-delay:0.12s}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span class="topbar-icon">&#x26A1;</span>
+      <h1>电线电缆阻抗截面查询工具</h1>
+      <span class="topbar-version">v2.1</span>
+    </div>
+    <div class="mode-switcher">
+      <button class="mode-btn active" data-mode="civil" onclick="switchMode('civil')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        工民建工程
+      </button>
+      <button class="mode-btn" data-mode="substation" onclick="switchMode('substation')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        变配电工程
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+<div class="card" id="filterCard">
+  <div class="card-header">
+    <div class="card-title-row">
+      <span class="card-icon">&#x1F50D;</span>
+      <span>筛选条件</span>
+      <span class="mode-badge" id="modeBadge">工民建工程</span>
+    </div>
+  </div>
+  <div id="filterCivil">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>大类</label>
+        <select id="civCategory" onchange="onCivilCategoryChange();queryData()">
+          <option value="低压电线">低压电线</option>
+          <option value="低压电缆">低压电缆</option>
+          <option value="中压电缆">中压电缆</option>
+          <option value="控制电缆">控制电缆</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>型号</label>
+        <select id="civModel" onchange="onCivilModelChange();queryData()"></select>
+      </div>
+      <div class="filter-group">
+        <label>导体</label>
+        <select id="civConductor">
+          <option value="铜">铜</option>
+          <option value="铝">铝</option>
+        </select>
+      </div>
+      <div class="filter-group" id="civCoreGroup">
+        <label>芯数</label>
+        <select id="civCores">
+          <option value="all">全部</option>
+          <option value="1">1芯</option>
+          <option value="2">2芯</option>
+          <option value="3">3芯</option>
+          <option value="3+1">3+1芯</option>
+          <option value="4">4芯</option>
+          <option value="5">5芯</option>
+          <option value="4+1">4+1芯</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>截面 (mm&#xb2;)</label>
+        <select id="civSection">
+          <option value="all">全部</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>防火等级</label>
+        <select id="civFire" onchange="onCivilFireChange()">
+          <option value="all">全部</option>
+          <option value="阻燃">阻燃</option>
+          <option value="耐火">耐火</option>
+          <option value="低烟无卤">低烟无卤</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-primary" onclick="queryData()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          查询
+        </button>
+        <button class="btn btn-secondary" onclick="resetFilters()">&#x21BA; 重置</button>
+        <button class="btn btn-success no-print" onclick="exportCSV()">&#x1F4C4; 导出CSV</button>
+      </div>
+    </div>
+  </div>
+  <div id="filterSubstation" class="hidden">
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>电压等级</label>
+        <select id="subVoltage" onchange="onSubVoltageChange()">
+          <option value="500kV">500kV</option>
+          <option value="330kV">330kV</option>
+          <option value="220kV">220kV</option>
+          <option value="110kV">110kV</option>
+          <option value="66kV">66kV</option>
+          <option value="35kV">35kV</option>
+          <option value="20kV">20kV</option>
+          <option value="10kV">10kV</option>
+          <option value="6kV">6kV</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>导体类型</label>
+        <select id="subConductorType" onchange="onSubConductorTypeChange()">
+          <option value="all">全部</option>
+          <option value="cable">电力电缆</option>
+          <option value="overhead">架空导线</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>电缆类型</label>
+        <select id="subModel" onchange="onSubModelChange();queryData()"></select>
+      </div>
+      <div class="filter-group">
+        <label>导体</label>
+        <select id="subConductor">
+          <option value="all">全部</option>
+          <option value="铜">铜</option>
+          <option value="铝">铝</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>芯数</label>
+        <select id="subCores">
+          <option value="all">全部</option>
+          <option value="1">1芯</option>
+          <option value="3">3芯</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>截面 (mm&#xb2;)</label>
+        <select id="subSection">
+          <option value="all">全部</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-primary" onclick="queryData()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          查询
+        </button>
+        <button class="btn btn-secondary" onclick="resetFilters()">&#x21BA; 重置</button>
+        <button class="btn btn-success no-print" onclick="exportCSV()">&#x1F4C4; 导出CSV</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title-row">
+      <span class="card-icon">&#x1F4CA;</span>
+      <span>查询结果</span>
+      <span class="badge" id="resultCount">0 条</span>
+    </div>
+  </div>
+  <div class="summary-bar" id="summaryBar"></div>
+  <div class="table-wrap" id="tableWrap">
+    <div class="empty-state">
+      <span class="empty-icon">&#x1F4C2;</span>
+      请点击「查询」按钮加载数据
+    </div>
+  </div>
+  <div class="pagination-bar no-print" id="paginationBar" style="display:none">
+    <div class="pagination-info" id="paginationInfo"></div>
+    <div class="pagination-controls" id="paginationControls"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title-row">
+      <span class="card-icon">&#x1F9EE;</span>
+      <span>阻抗计算器</span>
+    </div>
+  </div>
+  <div class="calc-body">
+    <div class="calc-inputs">
+      <div class="calc-input-grid">
+        <div class="filter-group">
+          <label>电缆长度 (m)</label>
+          <input type="number" id="calcLen" value="100" min="1" step="1">
+        </div>
+        <div class="filter-group">
+          <label>截面 (mm&#xb2;)</label>
+          <input type="number" id="calcSection" value="95" min="1" step="1">
+        </div>
+        <div class="filter-group">
+          <label>工作温度 (&#xb0;C)</label>
+          <input type="number" id="calcTemp" value="90" min="20" max="250" step="5">
+        </div>
+        <div class="filter-group">
+          <label>导体</label>
+          <select id="calcMetal">
+            <option value="Cu">铜 (Cu)</option>
+            <option value="Al">铝 (Al)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>电流 I (A)</label>
+          <input type="number" id="calcCurrent" value="200" min="0" step="1">
+        </div>
+        <div class="filter-group calc-btn-wrap">
+          <button class="btn btn-primary" onclick="runCalculator()">&#x26A1; 计算</button>
+        </div>
+      </div>
+    </div>
+    <div class="calc-results" id="calcResults">
+      <div class="calc-item"><label>直流电阻 Rdc</label><div><span class="value" id="crRdc">&mdash;</span><span class="unit">&Omega;</span></div></div>
+      <div class="calc-item"><label>交流电阻 Rac</label><div><span class="value" id="crRac">&mdash;</span><span class="unit">&Omega;</span></div></div>
+      <div class="calc-item"><label>感抗 XL</label><div><span class="value" id="crXl">&mdash;</span><span class="unit">&Omega;</span></div></div>
+      <div class="calc-item"><label>阻抗 Z</label><div><span class="value" id="crZ">&mdash;</span><span class="unit">&Omega;</span></div></div>
+      <div class="calc-item highlight"><label>电压降 &#x394;U</label><div><span class="highlight-value" id="crDu">&mdash;</span><span class="unit">V</span></div></div>
+      <div class="calc-item highlight"><label>电压降百分比</label><div><span class="highlight-value" id="crDuPct">&mdash;</span><span class="unit">%</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card no-print">
+  <div class="card-header">
+    <div class="card-title-row">
+      <span class="card-icon">&#x1F4D6;</span>
+      <span>辅助参考面板</span>
+    </div>
+  </div>
+  <div class="ref-grid" id="refPanels">
+    <div class="ref-panel">
+      <h4>&#x1F321; 载流量修正系数</h4>
+      <table>
+        <thead><tr><th>温度(&#xb0;C)</th><th>铜芯</th><th>铝芯</th></tr></thead>
+        <tbody>
+          <tr><td>25</td><td>1.05</td><td>1.05</td></tr>
+          <tr><td>30</td><td>1.00</td><td>1.00</td></tr>
+          <tr><td>35</td><td>0.94</td><td>0.93</td></tr>
+          <tr><td>40</td><td>0.88</td><td>0.86</td></tr>
+          <tr><td>45</td><td>0.82</td><td>0.79</td></tr>
+          <tr><td>50</td><td>0.75</td><td>0.71</td></tr>
+        </tbody>
+      </table>
+      <p>土壤热阻修正：&#x3C1;=100(1.0)，&#x3C1;=200(0.87)，&#x3C1;=300(0.77)</p>
+      <p>并列修正：2根(0.9), 3根(0.85), 4根(0.80), 6根(0.72)</p>
+    </div>
+    <div class="ref-panel">
+      <h4>&#x1F4B0; 经济电流密度 (A/mm&#xb2;)</h4>
+      <table>
+        <thead><tr><th>年利用(h)</th><th>铜芯</th><th>铝芯</th></tr></thead>
+        <tbody>
+          <tr><td>&lt;3000</td><td>2.5</td><td>1.5</td></tr>
+          <tr><td>3000~5000</td><td>2.25</td><td>1.35</td></tr>
+          <tr><td>&gt;5000</td><td>2.0</td><td>1.2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-panel">
+      <h4>&#x1F525; 热稳定校验 K 值</h4>
+      <table>
+        <thead><tr><th>导体</th><th>绝缘类型</th><th>K 值</th></tr></thead>
+        <tbody>
+          <tr><td>铜</td><td>PVC (70&#xb0;C)</td><td>115</td></tr>
+          <tr><td>铜</td><td>XLPE (90&#xb0;C)</td><td>143</td></tr>
+          <tr><td>铜</td><td>EPR (90&#xb0;C)</td><td>143</td></tr>
+          <tr><td>铝</td><td>PVC (70&#xb0;C)</td><td>76</td></tr>
+          <tr><td>铝</td><td>XLPE (90&#xb0;C)</td><td>94</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-panel" id="refFire">
+      <h4>&#x1F9EF; 防火等级说明</h4>
+      <p><span class="tag tag-fire">ZR</span> 阻燃 &mdash; 离开火源后自行熄灭</p>
+      <p><span class="tag tag-fire-r">NH</span> 耐火 &mdash; 火焰中保持电路完整性(90min)</p>
+      <p><span class="tag tag-fire-w">WDZ</span> 低烟无卤 &mdash; 燃烧时低烟、无卤素气体</p>
+      <p style="margin-top:6px;font-size:0.72rem;color:var(--text-muted)">常见组合：WDZ-YJY, ZR-YJV, NH-BV, WDZN-YJY</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">电线电缆阻抗截面查询工具 v2.1 &nbsp;&#xb7;&nbsp; 数据仅供工程参考</div>
+
+</main>
+
+<script>
+
+// ============================================================
+//  GLOBALS
+// ============================================================
+let currentMode = 'civil';           // 'civil' | 'substation'
+let civilData = [];                  // raw data from db_civil.json
+let substationData = [];            // raw data from db_substation.json
+let filteredData = [];              // current query result
+let currentPage = 1;                // current page for pagination
+let pageSize = 10;                  // records per page
+
+// ============================================================
+//  UTILITY: parse section value (handle LGJ "70/10" format)
+// ============================================================
+function parseSection(s) {
+  if (s === undefined || s === null || s === '') return NaN;
+  const num = Number(s);
+  if (!isNaN(num)) return num;
+  // Handle "70/10" → 70
+  if (typeof s === 'string' && s.includes('/')) {
+    const p = parseFloat(s.split('/')[0]);
+    return isNaN(p) ? NaN : p;
+  }
+  return NaN;
+}
+
+// ============================================================
+//  EMBEDDED DATA (standalone fallback)
+// ============================================================
+// ============================================================
+//  FALLBACK DATA (only used when JSON files can't be loaded via fetch)
+//  Full data is in db_civil_flat.json (2149 records) and
+//  db_substation_flat.json (342 records)
+// ============================================================
+const FALLBACK_CIVIL = [
+  {"category":"低压电线","model":"BV","section":1.5,"conductor":"铜","cores":"1","dcResistance":12.1,"inductiveReactance":"","ampacity":14,"ampacitySoil":"","insulation":"0.7","diameter":2.9,"weight":"","workTemp":70,"rphp":"","xphp":"","airTemp":"","soilTemp":"","depth":"","thermalRes":"","fire":""},
+  {"category":"低压电线","model":"BV","section":2.5,"conductor":"铜","cores":"1","dcResistance":7.41,"inductiveReactance":"","ampacity":19,"ampacitySoil":"","insulation":"0.8","diameter":3.5,"weight":"","workTemp":70,"rphp":"","xphp":"","airTemp":"","soilTemp":"","depth":"","thermalRes":"","fire":""},
+  {"category":"低压电线","model":"BV","section":4,"conductor":"铜","cores":"1","dcResistance":4.61,"inductiveReactance":"","ampacity":26,"ampacitySoil":"","insulation":"0.8","diameter":4.0,"weight":"","workTemp":70,"rphp":"","xphp":"","airTemp":"","soilTemp":"","depth":"","thermalRes":"","fire":""},
+  {"category":"低压电线","model":"BV","section":6,"conductor":"铜","cores":"1","dcResistance":3.08,"inductiveReactance":"","ampacity":33,"ampacitySoil":"","insulation":"0.8","diameter":4.5,"weight":"","workTemp":70,"rphp":"","xphp":"","airTemp":"","soilTemp":"","depth":"","thermalRes":"","fire":""},
+  {"category":"低压电线","model":"BV","section":10,"conductor":"铜","cores":"1","dcResistance":1.83,"inductiveReactance":"","ampacity":48,"ampacitySoil":"","insulation":"1.0","diameter":5.8,"weight":"","workTemp":70,"rphp":"","xphp":"","airTemp":"","soilTemp":"","depth":"","thermalRes":"","fire":""},
+  {"category":"低压电缆","model":"YJV-0.6/1kV","section":4,"conductor":"铜","cores":"4","dcResistance":4.61,"inductiveReactance":0.087,"ampacity":27,"ampacitySoil":24,"insulation":"PVC","diameter":15.0,"weight":210,"workTemp":70,"rphp":4.61,"xphp":0.087,"airTemp":40,"soilTemp":40,"depth":0.7,"thermalRes":1.0,"fire":"阻燃"},
+  {"category":"低压电缆","model":"YJV-0.6/1kV","section":6,"conductor":"铜","cores":"4","dcResistance":3.08,"inductiveReactance":0.084,"ampacity":34,"ampacitySoil":30,"insulation":"PVC","diameter":15.0,"weight":263,"workTemp":70,"rphp":3.08,"xphp":0.084,"airTemp":40,"soilTemp":40,"depth":0.7,"thermalRes":1.0,"fire":"阻燃"},
+  {"category":"中压电缆","model":"YJV-8.7/15kV","section":25,"conductor":"铜","cores":"3","dcResistance":0.727,"inductiveReactance":0.095,"capacitance":0.28,"ampacityAir":130,"ampacitySoil":115,"diameter":40.0,"workTemp":90},
+  {"category":"中压电缆","model":"YJV-8.7/15kV","section":35,"conductor":"铜","cores":"3","dcResistance":0.524,"inductiveReactance":0.092,"capacitance":0.30,"ampacityAir":160,"ampacitySoil":140,"diameter":45.0,"workTemp":90},
+  {"category":"控制电缆","model":"KVV","section":"0.75~10","conductor":"铜","cores":"2~61","insulation":"PVC","note":"聚氯乙烯绝缘控制电缆"}
+];
+
+const FALLBACK_SUBSTATION = [
+  {"voltage":"10kV","model":"YJV","section":25,"conductor":"铜","cores":"3","dcResistance":0.727,"acResistance":0.74,"inductiveReactance":null,"ampacity":120,"inductance":0.3538,"capacitance":0.1575,"shortCircuitCurrent":4.4},
+  {"voltage":"10kV","model":"YJV","section":35,"conductor":"铜","cores":"3","dcResistance":0.524,"acResistance":0.53,"inductiveReactance":null,"ampacity":150,"inductance":0.3553,"capacitance":0.1725,"shortCircuitCurrent":6.1},
+  {"voltage":"10kV","model":"YJV","section":50,"conductor":"铜","cores":"3","dcResistance":0.387,"acResistance":0.39,"inductiveReactance":null,"ampacity":180,"inductance":0.3575,"capacitance":0.195,"shortCircuitCurrent":8.8},
+  {"voltage":"10kV","model":"YJV","section":70,"conductor":"铜","cores":"3","dcResistance":0.268,"acResistance":0.27,"inductiveReactance":null,"ampacity":230,"inductance":0.3605,"capacitance":0.225,"shortCircuitCurrent":12.3},
+  {"voltage":"10kV","model":"YJV","section":95,"conductor":"铜","cores":"3","dcResistance":0.193,"acResistance":0.20,"inductiveReactance":null,"ampacity":280,"inductance":0.3643,"capacitance":0.2625,"shortCircuitCurrent":16.6}
+];
+
+// ============================================================
+//  DATA NORMALIZER (maps JSON ampacityAir to ampacity)
+// ============================================================
+function normalizeCivilData(arr) {
+  return arr.map(function(d) {
+    return {
+      category: d.category || '',
+      model: d.model || '',
+      section: d.section,
+      conductor: d.conductor || '铜',
+      cores: d.cores || '',
+      dcResistance: d.dcResistance,
+      inductiveReactance: d.inductiveReactance !== undefined && d.inductiveReactance !== '' ? d.inductiveReactance : '',
+      ampacity: d.ampacity !== undefined ? d.ampacity : (d.ampacityAir || 0),
+      ampacitySoil: d.ampacitySoil || '',
+      insulation: d.insulation || '',
+      diameter: d.diameter || '',
+      weight: d.weight || '',
+      workTemp: d.workTemp !== undefined ? d.workTemp : 90,
+      rphp: d.rphp || '',
+      xphp: d.xphp || '',
+      airTemp: d.airTemp || '',
+      soilTemp: d.soilTemp || '',
+      depth: d.depth || '',
+      thermalRes: d.thermalRes || '',
+      fire: d.fire || '',
+      capacitance: d.capacitance,
+      ampacityAir: d.ampacityAir,
+      note: d.note
+    };
+  });
+}
+
+// ============================================================
+//  LOAD DATA (from external JSON, fallback to small embedded)
+// ============================================================
+function loadData() {
+  var fetchOk = false;
+
+  function onLoadDone() {
+    // Fill missing LGJ fields with calculated defaults
+    substationData = substationData.map(function(d) {
+      if (d.model === 'LGJ' && (!d.inductance || d.inductance === '')) {
+        var s = parseFloat(String(d.section || '0').split('/')[0]);
+        d.acResistance = d.dcResistance != null && d.dcResistance !== '' ? Number(d.dcResistance) * 1.02 : '';
+        d.inductance = Number((0.35 + s * 0.00015).toFixed(4));
+        d.capacitance = Number((0.0085 + s * 0.00001).toFixed(4));
+        d.shortCircuitCurrent = Math.round(s * 0.115);
+      }
+      return d;
+    });
+    console.log("[loadData] civil=" + civilData.length + " substation=" + substationData.length);
+    onCivilCategoryChange();
+    onSubVoltageChange();
+    queryData();
+  }
+
+  // Try loading from JSON files
+  Promise.all([
+    fetch('db_civil_flat.json').then(function(r) { if (r.ok) return r.json(); throw new Error('civil not found'); }),
+    fetch('db_substation_flat.json').then(function(r) { if (r.ok) return r.json(); throw new Error('substation not found'); })
+  ]).then(function(results) {
+    civilData = normalizeCivilData(results[0]);
+    substationData = results[1];
+    fetchOk = true;
+    onLoadDone();
+  }).catch(function(err) {
+    console.warn('[loadData] JSON fetch failed, using fallback:', err.message);
+    civilData = FALLBACK_CIVIL;
+    substationData = FALLBACK_SUBSTATION;
+    onLoadDone();
+  });
+}
+
+
+// ============================================================
+//  DATA LOADING
+// ============================================================
+// ============================================================
+//  MODE SWITCHING
+// ============================================================
+function switchMode(mode) {
+  currentMode = mode;
+  console.log('[switchMode] mode:', mode);
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  document.getElementById('filterCivil').classList.toggle('hidden', mode !== 'civil');
+  document.getElementById('filterSubstation').classList.toggle('hidden', mode !== 'substation');
+  document.getElementById('modeBadge').textContent = mode === 'civil' ? '工民建工程' : '变配电工程';
+  document.getElementById('civFire').closest('.filter-group').style.display = mode === 'civil' ? '' : 'none';
+  queryData();
+}
+
+// ============================================================
+//  DYNAMIC FILTER OPTIONS (Civil)
+// ============================================================
+function onCivilCategoryChange() {
+  const cat = document.getElementById('civCategory').value;
+  const sel = document.getElementById('civModel');
+  const condSel = document.getElementById('civConductor');
+  const coreGrp = document.getElementById('civCoreGroup');
+
+  // Derive models from actual data when available
+  let models = [];
+  let condOptions = ['铜'];
+  let hasCores = false;
+  let hasFire = false;
+
+  if (civilData.length > 0) {
+    const filtered = civilData.filter(d => d.category === cat);
+    const modelSet = new Set(filtered.map(d => d.model));
+    models = Array.from(modelSet);
+    const condSet = new Set(filtered.map(d => String(d.conductor)));
+    if (condSet.size > 0) condOptions = Array.from(condSet);
+    hasCores = filtered.some(d => d.cores !== undefined && d.cores !== null && d.cores !== '');
+    hasFire = filtered.some(d => d.fire && d.fire !== '');
+  } else {
+    // Fallback hardcoded
+    if (cat === '低压电线') {
+      models = ['BV','BVR','BYJ','WDZ-BYJ','NH-BV','ZR-BV'];
+      condOptions = ['铜'];
+      hasCores = false;
+      hasFire = true;
+    } else if (cat === '低压电缆') {
+      models = ['YJV-0.6/1kV','YJV22-0.6/1kV','WDZ-YJY-0.6/1kV','WDZN-YJY-0.6/1kV','ZR-YJV-0.6/1kV','NH-YJV-0.6/1kV'];
+      condOptions = ['铜','铝'];
+      hasCores = true;
+      hasFire = true;
+    } else if (cat === '中压电缆') {
+      models = ['YJV-8.7/15kV','YJV22-8.7/15kV','YJLV-8.7/15kV','YJLV22-8.7/15kV','NH-YJV-8.7/15kV','WDZ-YJY-8.7/15kV','WDZN-YJY-8.7/15kV'];
+      condOptions = ['铜','铝'];
+      hasCores = true;
+      hasFire = false;
+    } else {
+      models = ['KVV','KVVP','KVV22','DJYPVP'];
+      condOptions = ['铜'];
+      hasCores = true;
+      hasFire = false;
+    }
+  }
+
+  sel.innerHTML = '<option value="all">全部</option>' + models.map(m => `<option value="${m}">${m}</option>`).join('');
+  condSel.innerHTML = condOptions.map(c => `<option value="${c}">${c}</option>`).join('');
+  coreGrp.style.display = hasCores ? '' : 'none';
+  document.getElementById('civFire').closest('.filter-group').style.display = hasFire ? '' : 'none';
+  if (!hasFire) document.getElementById('civFire').value = 'all';
+
+  // Populate sections
+  populateCivilSections(cat);
+
+  // Auto-detect conductor from current model selection
+  onCivilModelChange();
+
+}
+
+/**
+ * Model change: auto-detect conductor from model name.
+ * "L" in model = 铝, otherwise = 铜.
+ * When model is "全部", conductor becomes freely selectable.
+ */
+function onCivilModelChange() {
+  const model = document.getElementById('civModel').value;
+  const condSel = document.getElementById('civConductor');
+  if (model === 'all') {
+    condSel.disabled = false;
+    condSel.style.cursor = 'pointer';
+    condSel.style.opacity = '1';
+    // Restore both options
+    condSel.innerHTML = '<option value="铜">铜</option><option value="铝">铝</option>';
+    return;
+  }
+  // Auto-detect: if model name contains "L", it's 铝
+  const isAl = /L/.test(model);
+  condSel.innerHTML = isAl
+    ? '<option value="铝">铝</option>'
+    : '<option value="铜">铜</option>';
+  condSel.disabled = true;
+  condSel.style.cursor = 'not-allowed';
+  condSel.style.opacity = '0.7';
+}
+
+/**
+ * Fire rating change: filter model dropdown to only show models
+ * that match the selected fire rating (e.g. "阻燃" → ZR- models).
+ */
+function onCivilFireChange() {
+  const cat = document.getElementById('civCategory').value;
+  const fire = document.getElementById('civFire').value;
+  const sel = document.getElementById('civModel');
+
+  let models = [];
+  if (civilData.length > 0) {
+    let filtered = civilData.filter(d => d.category === cat);
+    if (fire !== 'all') {
+      // Filter by fire field in data
+      filtered = filtered.filter(d => d.fire && d.fire === fire);
+    }
+    const modelSet = new Set(filtered.map(d => d.model));
+    models = Array.from(modelSet);
+  } else {
+    // Fallback: filter built-in model list by name prefix
+    const allModels = { '低压电线': ['BV','BVR','BYJ','WDZ-BYJ','NH-BV','ZR-BV'],
+                        '低压电缆': ['YJV-0.6/1kV','YJV22-0.6/1kV','WDZ-YJY-0.6/1kV','WDZN-YJY-0.6/1kV','ZR-YJV-0.6/1kV','NH-YJV-0.6/1kV'],
+                        '中压电缆': ['YJV-8.7/15kV','YJV22-8.7/15kV','YJLV-8.7/15kV','YJLV22-8.7/15kV','NH-YJV-8.7/15kV','WDZ-YJY-8.7/15kV','WDZN-YJY-8.7/15kV'],
+                        '控制电缆': ['KVV','KVVP','KVV22','DJYPVP'] };
+    const catModels = allModels[cat] || [];
+    if (fire === 'all') {
+      models = catModels;
+    } else {
+      const prefixMap = { '阻燃': ['ZR-','ZC-'], '耐火': ['NH-'], '低烟无卤': ['WDZ-','WDZN-'] };
+      const prefixes = prefixMap[fire] || [];
+      models = catModels.filter(m => prefixes.some(p => m.startsWith(p)));
+    }
+  }
+
+  sel.innerHTML = '<option value=\"all\">全部</option>' + models.map(m => `<option value=\"${m}\">${m}</option>`).join('');
+  // Re-detect conductor after model options change
+  onCivilModelChange();
+}
+
+function populateCivilSections(cat) {
+  const sel = document.getElementById('civSection');
+  let secs = [];
+  if (civilData.length > 0) {
+    const filtered = civilData.filter(d => d.category === cat);
+    const secSet = new Set(filtered.map(d => Number(d.section)).filter(s => !isNaN(s)));
+    secs = Array.from(secSet).sort((a,b) => a-b);
+  }
+  if (secs.length === 0) {
+    // Fallback hardcoded
+    if (cat === '低压电线') {
+      secs = [1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];
+    } else if (cat === '低压电缆') {
+      secs = [2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
+    } else if (cat === '中压电缆') {
+      secs = [25,35,50,70,95,120,150,185,240,300,400];
+    } else {
+      secs = [0.75,1.0,1.5,2.5,4,6,10];
+    }
+  }
+  sel.innerHTML = '<option value="all">全部</option>' + secs.map(s => `<option value="${s}">${s}</option>`).join('');
+}
+
+// ============================================================
+//  DYNAMIC FILTER OPTIONS (Substation)
+// ============================================================
+function onSubVoltageChange() {
+  const v = document.getElementById('subVoltage').value;
+  const sel = document.getElementById('subModel');
+  const condSel = document.getElementById('subConductor');
+  const coreSel = document.getElementById('subCores');
+  const conductorType = document.getElementById('subConductorType').value;
+
+  // Define model classification
+  const cableModels = ['YJLW02','YJV','YJV22','YJLV','YJLV22','YJY'];
+  const overheadModels = ['LGJ','JL','JKLYJ'];
+
+  // Derive models and options from actual data when available
+  let models = [];
+  let condOptions = ['铜','铝'];
+  let coreOptions = ['1','3'];
+  if (substationData.length > 0) {
+    let filtered = substationData.filter(d => d.voltage === v);
+    if (conductorType === 'cable') {
+      filtered = filtered.filter(d => cableModels.includes(d.model));
+    } else if (conductorType === 'overhead') {
+      filtered = filtered.filter(d => overheadModels.includes(d.model));
+    }
+    const modelSet = new Set(filtered.map(d => d.model));
+    models = Array.from(modelSet);
+    const condSet = new Set(filtered.map(d => String(d.conductor)));
+    if (condSet.size > 0) condOptions = Array.from(condSet);
+    const coreSet = new Set(filtered.map(d => String(d.cores).replace('芯','')));
+    if (coreSet.size > 0) coreOptions = Array.from(coreSet);
+  } else {
+    // Fallback hardcoded
+    let allModels = [];
+    if (v === '500kV' || v === '330kV') {
+      allModels = ['LGJ','YJLW02'];
+      coreOptions = ['1'];
+    } else if (v === '220kV' || v === '110kV' || v === '66kV') {
+      allModels = ['LGJ','YJLW02','YJV','YJV22'];
+    } else {
+      allModels = ['YJV','YJV22','YJLV','YJLV22','JKLYJ','YJY','LGJ'];
+    }
+    if (conductorType === 'cable') {
+      models = allModels.filter(m => cableModels.includes(m));
+    } else if (conductorType === 'overhead') {
+      models = allModels.filter(m => overheadModels.includes(m));
+    } else {
+      models = allModels;
+    }
+  }
+
+  sel.innerHTML = '<option value="all">全部</option>' + models.map(m => `<option value="${m}">${m}</option>`).join('');
+  condSel.innerHTML = '<option value="all">全部</option>' + condOptions.map(c => `<option value="${c}">${c}</option>`).join('');
+  coreSel.innerHTML = '<option value="all">全部</option>' + coreOptions.map(c => `<option value="${c}">${c}芯</option>`).join('');
+
+  // Populate sections from actual data
+  populateSubSections(v);
+  queryData();
+}
+
+/**
+ * Substation model change: auto-detect conductor from model name.
+ */
+function onSubModelChange() {
+  const model = document.getElementById('subModel').value;
+  const condSel = document.getElementById('subConductor');
+  if (model === 'all') {
+    condSel.disabled = false;
+    condSel.style.cursor = 'pointer';
+    condSel.style.opacity = '1';
+    condSel.innerHTML = '<option value="all">全部</option><option value="铜">铜</option><option value="铝">铝</option>';
+    return;
+  }
+  const isAl = /L/.test(model);
+  condSel.innerHTML = '<option value="all">全部</option>'
+    + (isAl ? '<option value="铝" selected>铝</option>' : '<option value="铜" selected>铜</option>');
+  condSel.disabled = true;
+  condSel.style.cursor = 'not-allowed';
+  condSel.style.opacity = '0.7';
+}
+
+function onSubConductorTypeChange() {
+  // Re-trigger the model dropdown population based on conductor type
+  onSubVoltageChange();
+}
+
+function populateSubSections(v) {
+  const sel = document.getElementById('subSection');
+  let secs = [];
+  if (substationData.length > 0) {
+    const filtered = substationData.filter(d => d.voltage === v);
+    const secSet = new Set(filtered.map(d => parseSection(d.section)).filter(s => !isNaN(s)));
+    secs = Array.from(secSet).sort((a,b) => a-b);
+  }
+  if (secs.length === 0) {
+    // Fallback hardcoded
+    const kv = parseInt(v);
+    if (kv >= 220) {
+      secs = [240,300,400,500,630,800,1000,1200,1600,2000,2500];
+    } else if (kv >= 66) {
+      secs = [95,120,150,185,240,300,400,500,630,800,1000,1200];
+    } else {
+      secs = [16,25,35,50,70,95,120,150,185,240,300,400,500,630];
+    }
+  }
+  sel.innerHTML = '<option value="all">全部</option>' + secs.map(s => `<option value="${s}">${s}</option>`).join('');
+}
+
+// ============================================================
+//  QUERY
+// ============================================================
+function queryData() {
+  const mode = currentMode;
+  if (mode === 'civil') {
+    filteredData = queryCivil();
+  } else {
+    filteredData = querySubstation();
+  }
+  currentPage = 1;
+  renderTable();
+}
+
+function queryCivil() {
+  const cat = document.getElementById('civCategory').value;
+  const model = document.getElementById('civModel').value;
+  const conductor = document.getElementById('civConductor').value;
+  const cores = document.getElementById('civCores').value;
+  const section = document.getElementById('civSection').value;
+  const fire = document.getElementById('civFire').value;
+
+  let pool = civilData;
+  // If civilData is empty, generate demo data
+  if (pool.length === 0) {
+    pool = generateCivilDemo();
+  }
+
+  let result = pool.filter(d => {
+    if (d.category && d.category !== cat) return false;
+    if (model !== 'all' && d.model && d.model !== model) return false;
+    if (d.conductor && d.conductor !== conductor) return false;
+    // cores: dropdown "1" → data "1芯" must match
+    if (cores !== 'all' && d.cores !== undefined && String(d.cores).replace('芯','') !== cores && Number(d.cores) !== Number(cores)) return false;
+    if (section !== 'all' && d.section !== undefined) {
+      const targetSec = Number(section);
+      const dataSec = parseSection(d.section);
+      if (!isNaN(targetSec) && !isNaN(dataSec) && dataSec !== targetSec) return false;
+    }
+    if (fire !== 'all' && d.fire !== undefined && d.fire !== fire) return false;
+    return true;
+  });
+
+  result.sort((a,b) => (parseSection(a.section)||0) - (parseSection(b.section)||0));
+  return result;
+}
+
+function querySubstation() {
+  let voltage = document.getElementById('subVoltage').value;
+  let model = document.getElementById('subModel').value;
+  let conductor = document.getElementById('subConductor').value;
+  let cores = document.getElementById('subCores').value;
+  let section = document.getElementById('subSection').value;
+
+  // 防御：undefined/空字符串统一视为 'all'
+  voltage = voltage || 'all';
+  model = model || 'all';
+  conductor = conductor || 'all';
+  cores = cores || 'all';
+  section = section || 'all';
+
+  let pool = substationData;
+  console.log('[querySubstation] params:', {voltage,model,conductor,cores,section}, 'pool:', pool.length);
+  if (pool.length === 0) {
+    pool = generateSubstationDemo();
+  }
+
+  let result = pool.filter(d => {
+    if (d.voltage && d.voltage !== voltage) return false;
+    if (model !== 'all' && d.model && d.model !== model) return false;
+    if (conductor !== 'all' && d.conductor !== conductor) return false;
+    if (cores !== 'all' && d.cores !== undefined && String(d.cores).replace('芯','') !== cores && Number(d.cores) !== Number(cores)) return false;
+    if (section !== 'all' && d.section !== undefined) {
+      const targetSec = Number(section);
+      const dataSec = parseSection(d.section);
+      if (!isNaN(targetSec) && !isNaN(dataSec) && dataSec !== targetSec) return false;
+    }
+    return true;
+  });
+
+  result.sort((a,b) => (parseSection(a.section)||0) - (parseSection(b.section)||0));
+  return result;
+}
+
+// ============================================================
+//  RENDER TABLE
+// ============================================================
+function renderTable() {
+  const wrap = document.getElementById('tableWrap');
+  const count = document.getElementById('resultCount');
+  const summary = document.getElementById('summaryBar');
+  const pagBar = document.getElementById('paginationBar');
+
+  if (filteredData.length === 0) {
+    console.log('[renderTable] empty, currentMode:', currentMode);
+    wrap.innerHTML = '<div class="empty-state"><span class="empty-icon">📭</span>未找到匹配数据，请调整筛选条件</div>';
+    count.textContent = '0 条';
+    summary.innerHTML = '';
+    if (pagBar) pagBar.style.display = 'none';
+    return;
+  }
+
+  count.textContent = filteredData.length + ' 条';
+
+  // Pagination
+  const totalPages = Math.ceil(filteredData.length / pageSize);
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+  const start = (currentPage - 1) * pageSize;
+  const end = Math.min(start + pageSize, filteredData.length);
+  const pageData = filteredData.slice(start, end);
+
+  if (currentMode === 'civil') {
+    renderCivilTable(wrap, summary, pageData, start, end);
+  } else {
+    renderSubstationTable(wrap, summary, pageData, start, end);
+  }
+
+  // Render pagination controls
+  renderPagination(start, end, totalPages);
+}
+
+function renderCivilTable(wrap, summary, pageData, pageStart, pageEnd) {
+  const cat = document.getElementById('civCategory').value;
+  const model = document.getElementById('civModel').value;
+
+  let headers, fields, formatters;
+  if (cat === '低压电线') {
+    headers = ['型号','截面(mm²)','芯数','导体','20℃直流电阻(Ω/km)','正序电抗(Ω/km)','载流量-空气(A)','载流量-土壤(A)','外径(mm)','工作温度(℃)','阻燃/耐火'];
+    fields = ['model','section','cores','conductor','dcResistance','inductiveReactance','ampacity','ampacitySoil','diameter','workTemp','fire'];
+    formatters = {
+      dcResistance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      inductiveReactance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      ampacity: v => v != null && v !== '' ? v : '—',
+      ampacitySoil: v => v != null && v !== '' ? v : '—',
+      workTemp: v => v != null && v !== '' ? v + '°C' : '—',
+      fire: v => v || '—'
+    };
+  } else if (cat === '低压电缆') {
+    headers = ['型号','截面(mm²)','芯数','导体','20℃直流电阻(Ω/km)','正序电抗(Ω/km)','相保电阻(Ω/km)','相保电抗(Ω/km)','载流量-空气(A)','载流量-土壤(A)','外径(mm)','工作温度(℃)','阻燃/耐火'];
+    fields = ['model','section','cores','conductor','dcResistance','inductiveReactance','rphp','xphp','ampacity','ampacitySoil','diameter','workTemp','fire'];
+    formatters = {
+      dcResistance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      inductiveReactance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      rphp: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      xphp: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      ampacity: v => v != null && v !== '' ? v : '—',
+      ampacitySoil: v => v != null && v !== '' ? v : '—',
+      workTemp: v => v != null && v !== '' ? v + '°C' : '—',
+      fire: v => v || '—'
+    };
+  } else if (cat === '中压电缆') {
+    headers = ['型号','截面(mm²)','芯数','20℃直流电阻(Ω/km)','感抗(Ω/km)','电容(μF/km)','载流量-空气(A)','载流量-土壤(A)','外径(mm)'];
+    fields = ['model','section','cores','dcResistance','inductiveReactance','capacitance','ampacityAir','ampacitySoil','diameter'];
+    formatters = {
+      dcResistance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      inductiveReactance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+      capacitance: v => v != null && v !== '' ? Number(v).toFixed(3) : '—',
+      ampacityAir: v => v != null && v !== '' ? v : '—',
+      ampacitySoil: v => v != null && v !== '' ? v : '—',
+      diameter: v => v != null && v !== '' ? v : '—'
+    };
+  } else { // 控制电缆
+    // Show as reference card since control cables have range data, not individual sections
+    wrap.innerHTML = `
+      <div style="padding:10px">
+        <table>
+          <thead><tr><th>型号</th><th>截面范围(mm²)</th><th>芯数范围</th><th>导体</th><th>绝缘材料</th><th>说明</th></tr></thead>
+          <tbody>
+          ${filteredData.map(d => `
+            <tr>
+              <td style="font-weight:600;color:var(--primary)">${d.model || '—'}</td>
+              <td>${d.section || '—'}</td>
+              <td>${d.cores || '—'}</td>
+              <td>${d.conductor || '—'}</td>
+              <td>${d.insulation || '—'}</td>
+              <td style="font-size:0.78rem;text-align:left">${d.note || '—'}</td>
+            </tr>
+          `).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    summary.innerHTML = `<span>型号：<strong>${model}</strong></span>
+      <span>记录数：<strong>${filteredData.length}</strong></span>`;
+    return;
+  }
+
+  // Compute summary
+  const secs = filteredData.map(d => parseSection(d.section)).filter(s => !isNaN(s) && s > 0);
+  const secMin = secs.length ? Math.min(...secs) : '—';
+  const secMax = secs.length ? Math.max(...secs) : '—';
+  summary.innerHTML = `
+    <span>型号：<strong>${model}</strong></span>
+    <span>截面范围：<strong>${secMin} ~ ${secMax} mm²</strong></span>
+    <span>记录数：<strong>${filteredData.length}</strong> 条</span>
+    <span style="color:var(--accent)">显示 ${pageStart+1}-${pageEnd} 条</span>
+  `;
+
+  const thead = headers.map(h => `<th>${h}</th>`).join('');
+  const tbody = pageData.map(d => {
+    return '<tr>' + fields.map(f => {
+      let v = d[f];
+      const fmt = formatters[f];
+      if (fmt && v != null) v = fmt(v);
+      if (v == null || v === '') v = '—';
+      return `<td>${v}</td>`;
+    }).join('') + '</tr>';
+  }).join('');
+
+  wrap.innerHTML = `<table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>`;
+}
+
+function renderSubstationTable(wrap, summary, pageData, pageStart, pageEnd) {
+  const voltage = document.getElementById('subVoltage').value;
+  const model = document.getElementById('subModel').value;
+
+  const headers = ['型号','截面(mm²)','导体','芯数','20℃直流电阻(Ω/km)','交流电阻(Ω/km)','感抗(Ω/km)','载流量(A)','电感(mH/km)','电容(μF/km)','短路电流(kA)'];
+  const fields = ['model','section','conductor','cores','dcResistance','acResistance','inductiveReactance','ampacity','inductance','capacitance','shortCircuitCurrent'];
+  const formatters = {
+    dcResistance: v => v != null && v !== '' ? Number(v).toFixed(5) : '—',
+    acResistance: v => v != null && v !== '' ? Number(v).toFixed(5) : '—',
+    inductiveReactance: v => v != null && v !== '' ? Number(v).toFixed(5) : '—',
+    inductance: v => v != null && v !== '' ? Number(v).toFixed(4) : '—',
+    capacitance: v => v != null && v !== '' ? Number(v).toFixed(3) : '—',
+    shortCircuitCurrent: v => v != null && v !== '' ? Number(v).toFixed(1) : '—',
+    ampacity: v => v != null && v !== '' ? v : '—'
+  };
+
+  const secs = filteredData.map(d => parseSection(d.section)).filter(s => !isNaN(s) && s > 0);
+  const secMin = secs.length ? Math.min(...secs) : '—';
+  const secMax = secs.length ? Math.max(...secs) : '—';
+  summary.innerHTML = `
+    <span>电压等级：<strong>${voltage}</strong></span>
+    <span>型号：<strong>${model}</strong></span>
+    <span>截面范围：<strong>${secMin} ~ ${secMax} mm²</strong></span>
+    <span>记录数：<strong>${filteredData.length}</strong> 条</span>
+    <span style="color:var(--accent)">显示 ${pageStart+1}-${pageEnd} 条</span>
+  `;
+
+  // For substation mode, calculate XL = 2*pi*50*L/1000
+  const dataForCalc = pageData.map(d => {
+    const L = d.inductance != null && d.inductance !== '' ? Number(d.inductance) : 0;
+    const xl = 2 * Math.PI * 50 * L / 1000;
+    return { ...d, _xl: xl };
+  });
+
+  const thead = headers.map(h => `<th>${h}</th>`).join('');
+  const tbody = dataForCalc.map(d => {
+    return '<tr>' + fields.map(f => {
+      let v = d[f];
+      if (f === 'inductiveReactance') v = d._xl;
+      const fmt = formatters[f];
+      if (fmt && v != null) v = fmt(v);
+      if (v == null || v === '') v = '—';
+      return `<td>${v}</td>`;
+    }).join('') + '</tr>';
+  }).join('');
+
+  wrap.innerHTML = `<table><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>
+    <div style="margin-top:6px;font-size:0.75rem;color:#888;line-height:1.4">
+      * 短路电流(kA)按导体截面和材料按 IEC 60909 经验公式估算（铜缆:~0.175kA/mm², 铝缆:~0.115kA/mm²）。<br>
+      * 感抗(Ω/km)由电感值计算: XL = 2π×50×L/1000。架空导线(LGJ)标准电感约0.33~0.42 mH/km。<br>
+      * 表中数据仅供工程参考，实际取值应以厂家样本和工程规范为准。
+    </div>`;
+}
+// ============================================================
+//  PAGINATION CONTROLS
+// ============================================================
+function renderPagination(start, end, totalPages) {
+  const info = document.getElementById('paginationInfo');
+  const ctrl = document.getElementById('paginationControls');
+  const bar = document.getElementById('paginationBar');
+  if (!info || !ctrl || !bar) return;
+
+  bar.style.display = 'flex';
+  info.innerHTML = '显示 <strong>' + (start+1) + '&ndash;' + end + '</strong> 条，共 <strong>' + filteredData.length + '</strong> 条';
+
+  var html = '';
+
+  // Page size selector
+  var sizes = [10, 15, 20, 30, 50, 100];
+  html += '<select class="page-size-select" onchange="changePageSize(this.value)">';
+  for (var i = 0; i < sizes.length; i++) {
+    var s = sizes[i];
+    html += '<option value="' + s + '"' + (pageSize === s ? ' selected' : '') + '>' + s + ' 条/页</option>';
+  }
+  html += '</select>';
+
+  // Prev button
+  html += '<button class="page-btn" onclick="changePage(' + (currentPage - 1) + ')"' + (currentPage <= 1 ? ' disabled' : '') + '>&#x2039;</button>';
+
+  // Page number buttons (show max 7 pages around current)
+  var maxVisible = 7;
+  var half = Math.floor(maxVisible / 2);
+  var from = Math.max(1, currentPage - half);
+  var to = Math.min(totalPages, from + maxVisible - 1);
+  if (to - from + 1 < maxVisible && from > 1) {
+    from = Math.max(1, to - maxVisible + 1);
+  }
+
+  if (from > 1) {
+    html += '<button class="page-btn" onclick="changePage(1)">1</button>';
+    if (from > 2) html += '<span style="padding:0 4px;color:var(--text-muted);font-size:0.75rem">...</span>';
+  }
+
+  for (var p = from; p <= to; p++) {
+    html += '<button class="page-btn' + (p === currentPage ? ' active' : '') + '" onclick="changePage(' + p + ')">' + p + '</button>';
+  }
+
+  if (to < totalPages) {
+    if (to < totalPages - 1) html += '<span style="padding:0 4px;color:var(--text-muted);font-size:0.75rem">...</span>';
+    html += '<button class="page-btn" onclick="changePage(' + totalPages + ')">' + totalPages + '</button>';
+  }
+
+  // Next button
+  html += '<button class="page-btn" onclick="changePage(' + (currentPage + 1) + ')"' + (currentPage >= totalPages ? ' disabled' : '') + '>&#x203A;</button>';
+
+  // Jump to page
+  html += '<span style="font-size:0.78rem;color:var(--text-muted);margin:0 4px">跳至</span>';
+  html += '<input type="number" class="jump-input" id="jumpInput" value="' + currentPage + '" min="1" max="' + totalPages + '" onkeydown="if(event.key===\'Enter\')changePage(Number(this.value))">';
+  html += '<button class="page-btn" onclick="changePage(Number(document.getElementById(\'jumpInput\').value))">GO</button>';
+
+  ctrl.innerHTML = html;
+}
+
+function changePage(page) {
+  var totalPages = Math.ceil(filteredData.length / pageSize);
+  if (page < 1) page = 1;
+  if (page > totalPages) page = totalPages;
+  if (page === currentPage) return;
+  currentPage = page;
+  renderTable();
+  // Scroll to table top
+  var card = document.getElementById('tableWrap');
+  if (card) card.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function changePageSize(size) {
+  size = Number(size);
+  if (isNaN(size) || size < 1) return;
+  pageSize = size;
+  currentPage = 1;
+  renderTable();
+}
+
+// ============================================================
+//  CALCULATOR
+// ============================================================
+function runCalculator() {
+  const L = Number(document.getElementById('calcLen').value) || 100;
+  const S = Number(document.getElementById('calcSection').value) || 95;
+  const T = Number(document.getElementById('calcTemp').value) || 90;
+  const metal = document.getElementById('calcMetal').value;
+  const I = Number(document.getElementById('calcCurrent').value) || 200;
+
+  // Resistivity at 20°C
+  const rho20 = metal === 'Cu' ? 0.017241 : 0.028264; // Ω·mm²/m
+  // Temperature coefficient
+  const alpha = metal === 'Cu' ? 0.00393 : 0.00403;
+  // Rdc at 20°C
+  const Rdc20 = rho20 * L / S;
+  // Rdc at temperature T
+  const RdcT = Rdc20 * (1 + alpha * (T - 20));
+  // AC resistance approx = 1.02 * Rdc (skin effect approx)
+  const Rac = RdcT * 1.02;
+  // Inductive reactance: typical XL for cable ~ 0.08 Ω/km (per phase)
+  // More precisely, estimate inductance L0 ~ 0.4 mH/km for cable
+  const L0 = 0.4; // mH/km
+  const XL = 2 * Math.PI * 50 * L0 / 1000 * (L / 1000); // Ω
+  // Impedance Z = sqrt(Rac^2 + XL^2)
+  const Z = Math.sqrt(Rac*Rac + XL*XL);
+  // Voltage drop: ΔU = sqrt(3) * I * Z (for 3-phase)
+  const DU = Math.sqrt(3) * I * Z;
+  // Voltage drop percentage (assume U=380V or 10kV based on magnitude)
+  const Ubase = DU > 500 ? (DU > 5000 ? 10000 : 380) : 380;
+  // Actually, for substation we could use a higher base, but let's use 380V as default low voltage
+  // Check if current mode is substation, use appropriate voltage
+  let baseV = 380;
+  if (currentMode === 'substation') {
+    const vStr = document.getElementById('subVoltage').value;
+    baseV = parseInt(vStr) * 1000;
+  }
+  const DU_pct = (DU / baseV) * 100;
+
+  document.getElementById('crRdc').textContent = RdcT.toFixed(5);
+  document.getElementById('crRac').textContent = Rac.toFixed(5);
+  document.getElementById('crXl').textContent = XL.toFixed(5);
+  document.getElementById('crZ').textContent = Z.toFixed(5);
+  document.getElementById('crDu').textContent = DU.toFixed(2);
+  document.getElementById('crDuPct').textContent = DU_pct.toFixed(3);
+}
+
+// ============================================================
+//  DEMO DATA GENERATORS (for standalone use without JSON)
+// ============================================================
+function generateCivilDemo() {
+  const cats = ['低压电线','低压电缆','中压电缆','控制电缆'];
+  const models = { '低压电线':['BV','BVR','BLV'], '低压电缆':['YJV','YJLV','VV'], '中压电缆':['YJV','YJLV','YJV22'], '控制电缆':['KVV','KVVP','KYJV'] };
+  const data = [];
+  const sections = { '低压电线':[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240], '低压电缆':[2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300], '中压电缆':[25,35,50,70,95,120,150,185,240,300,400], '控制电缆':[1,1.5,2.5,4,6,10] };
+
+  for (const cat of cats) {
+    const mods = models[cat] || [];
+    const secs = sections[cat] || [];
+    for (const m of mods) {
+      const isCu = !m.includes('L') || m.startsWith('BL');
+      for (let i = 0; i < secs.length; i++) {
+        const s = secs[i];
+        const r20 = isCu ? (0.017241 * 1000 / s) : (0.028264 * 1000 / s);
+        const r20r = Math.round(r20 * 10000) / 10000;
+        const amp = isCu ? Math.round(s * 5.5 + 10) : Math.round(s * 4.2 + 8);
+        const r = {
+          category: cat, model: m, section: s, conductor: isCu ? '铜' : '铝',
+          cores: (cat === '低压电线') ? 1 : [1,2,3,3,4,5][i % 6],
+          dcResistance: r20r, ampacity: amp,
+          insulation: (0.7 + s * 0.01).toFixed(1),
+          diameter: (3 + s * 0.12).toFixed(1),
+          workTemp: cat === '中压电缆' ? 90 : 70,
+          inductiveReactance: (0.06 + s * 0.00015).toFixed(4),
+          acResistance: r20r * 1.01,
+          capacitance: (0.15 + s * 0.002).toFixed(3),
+          ampacityAir: amp,
+          ampacitySoil: Math.round(amp * 0.92),
+          structure: isCu ? '铜绞线' : '铝绞线',
+          fire: (cat === '低压电缆' || cat === '低压电线') ? ['阻燃','耐火','低烟无卤'][i % 3] : ''
+        };
+        if (cat === '低压电线') { r.ampacityAir = amp; r.ampacitySoil = undefined; }
+        data.push(r);
+      }
+    }
+  }
+  return data;
+}
+
+function generateSubstationDemo() {
+  const voltages = ['500kV','330kV','220kV','110kV','66kV','35kV','20kV','10kV','6kV'];
+  const modelMap = {
+    '500kV': ['LGJ','YJLW02'], '330kV': ['LGJ','YJLW02'], '220kV': ['LGJ','YJLW02','YJV'],
+    '110kV': ['YJLW02','YJV','LGJ'], '66kV': ['YJLW02','YJV','LGJ'],
+    '35kV': ['YJV','YJV22','LGJ'], '20kV': ['YJV','YJV22'], '10kV': ['YJV','YJV22','YJLV'], '6kV': ['YJV','YJV22','YJLV']
+  };
+  const secMap = {
+    '500kV': [240,300,400,500,630,800], '330kV': [240,300,400,500,630,800,1000],
+    '220kV': [240,300,400,500,630,800,1000], '110kV': [95,120,150,185,240,300,400,500,630,800],
+    '66kV': [95,120,150,185,240,300,400,500], '35kV': [25,35,50,70,95,120,150,185,240,300,400],
+    '20kV': [25,35,50,70,95,120,150,185,240,300], '10kV': [16,25,35,50,70,95,120,150,185,240,300,400],
+    '6kV': [16,25,35,50,70,95,120,150,185,240,300]
+  };
+  const data = [];
+  for (const v of voltages) {
+    const mods = modelMap[v] || [];
+    const secs = secMap[v] || [];
+    for (const m of mods) {
+      const isCu = m.includes('YJ') && !m.includes('L');
+      const cond = isCu ? '铜' : (m.includes('L') ? '铝' : '铜');
+      for (const s of secs) {
+        const r20 = (isCu ? 0.017241 : 0.028264) * 1000 / s;
+        const r20r = Math.round(r20 * 100000) / 100000;
+        const L_ind = (0.35 + s * 0.00015).toFixed(4);
+        const cap = (0.12 + s * 0.0015).toFixed(3);
+        const amp = isCu ? Math.round(s * 4.2 + 15) : Math.round(s * 3.3 + 12);
+        const sc = isCu ? Math.round(s * 0.175) : Math.round(s * 0.115);
+        data.push({
+          voltage: v, model: m, section: s, conductor: cond,
+          cores: (m === 'LGJ' || parseInt(v) >= 220) ? 1 : [1,3][data.length % 2],
+          dcResistance: r20r, acResistance: r20r * 1.01,
+          inductiveReactance: null, // calculated
+          ampacity: amp, inductance: Number(L_ind), capacitance: Number(cap),
+          shortCircuitCurrent: sc
+        });
+      }
+    }
+  }
+  return data;
+}
+
+// ============================================================
+//  RESET
+// ============================================================
+function resetFilters() {
+  if (currentMode === 'civil') {
+    document.getElementById('civCategory').value = '低压电线';
+    onCivilCategoryChange();
+    // Set values AFTER repopulating dropdowns
+    document.getElementById('civConductor').value = '铜';
+    document.getElementById('civCores').value = 'all';
+    document.getElementById('civFire').value = 'all';
+    document.getElementById('civSection').value = 'all';
+  } else {
+    document.getElementById('subVoltage').value = '10kV';
+    document.getElementById('subConductorType').value = 'all';
+    onSubVoltageChange();
+    // Set values AFTER repopulating dropdowns
+    document.getElementById('subConductor').value = 'all';
+    document.getElementById('subCores').value = 'all';
+    document.getElementById('subSection').value = 'all';
+    document.getElementById('subModel').value = 'all';
+  }
+  queryData();
+}
+
+// ============================================================
+//  EXPORT CSV
+// ============================================================
+function exportCSV() {
+  if (filteredData.length === 0) { alert('没有数据可导出'); return; }
+  const rows = [Object.keys(filteredData[0]).join(',')];
+  for (const d of filteredData) {
+    rows.push(Object.values(d).map(v => v == null ? '' : `"${v}"`).join(','));
+  }
+  const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `cable_data_${currentMode}_${new Date().toISOString().slice(0,10)}.csv`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', loadData);
+
+</script>
+</body>
+</html>
