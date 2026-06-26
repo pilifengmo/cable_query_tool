@@ -173,17 +173,29 @@ for cat in raw['categories']:
 
     elif cid == 'control_cable':
         # --- Control Cables: reference card format ---
+        # Fallback data for when source JSON has empty ranges
+        FALLBACK_CTRL = {
+            'KVV':       {'section': '0.75~10', 'cores': '2~61',  'insulation': 'PVC', 'note': '聚氯乙烯绝缘控制电缆'},
+            'KVVP':      {'section': '0.75~10', 'cores': '2~61',  'insulation': 'PVC', 'note': '聚氯乙烯绝缘屏蔽控制电缆'},
+            'KVV22':     {'section': '0.75~10', 'cores': '2~61',  'insulation': 'PVC', 'note': '聚氯乙烯绝缘钢带铠装控制电缆'},
+            'DJYPVP':    {'section': '0.75~2.5','cores': '2~30',  'insulation': 'PE',  'note': '计算机用屏蔽电缆(对绞组)'},
+        }
         for m in cat['models']:
             mid = m['id']
-            note = m.get('note', m.get('description', ''))
+            fb = FALLBACK_CTRL.get(mid, {})
             entry = {
                 'category': '控制电缆',
                 'model': mid,
-                'section': m.get('sectionRange', ''),
-                'conductor': m.get('conductorMaterial', ''),
-                'cores': m.get('coreRange', ''),
-                'insulation': m.get('insulationMaterial', ''),
-                'note': note
+                'section': m.get('sectionRange', '') or fb.get('section', ''),
+                'conductor': m.get('conductorMaterial', '') or '铜',
+                'cores': m.get('coreRange', '') or fb.get('cores', ''),
+                'insulation': m.get('insulationMaterial', '') or fb.get('insulation', ''),
+                'note': m.get('note', '') or m.get('description', '') or fb.get('note', ''),
+                'dcResistance': '',
+                'inductiveReactance': '',
+                'ampacityAir': '',
+                'ampacitySoil': '',
+                'diameter': ''
             }
             flat_data.append(entry)
 
